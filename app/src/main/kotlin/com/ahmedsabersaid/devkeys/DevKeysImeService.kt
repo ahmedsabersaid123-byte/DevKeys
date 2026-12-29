@@ -71,6 +71,7 @@ class DevKeysImeService : InputMethodService() {
         if (code) {
             panel.addView(row(listOf("{", "}", "[", "]", "(", ")", "<", ">", ";", ":")))
             panel.addView(row(listOf("=", "+", "-", "*", "/", "&", "|", "!", "%", "#")))
+            panel.addView(row(listOf("$", "@", "'", "\"", "\\", "`", "_", "~", "^", "?")))
         } else {
             panel.addView(row(listOf("1", "2", "3", "4", "5", "6", "7", "8", "9", "0")))
         }
@@ -186,8 +187,9 @@ class DevKeysImeService : InputMethodService() {
 
     private fun send(keyCode: Int, modifiers: Int = 0) {
         val connection = currentInputConnection ?: return
-        connection.sendKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, keyCode, 0, modifiers))
-        connection.sendKeyEvent(KeyEvent(KeyEvent.ACTION_UP, keyCode, 0, modifiers))
+        val activeModifiers = modifiers or (if (ctrl) KeyEvent.META_CTRL_ON else 0) or (if (shifted) KeyEvent.META_SHIFT_ON else 0)
+        connection.sendKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, keyCode, 0, activeModifiers))
+        connection.sendKeyEvent(KeyEvent(KeyEvent.ACTION_UP, keyCode, 0, activeModifiers))
         ctrl = false
         refresh()
     }
