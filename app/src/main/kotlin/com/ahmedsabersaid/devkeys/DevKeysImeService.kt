@@ -202,8 +202,8 @@ class DevKeysImeService : InputMethodService() {
     private fun send(code: Int, extra: Int = 0) {
         val mods = extra or (if (ctrl) KeyEvent.META_CTRL_ON else 0) or
             (if (shifted) KeyEvent.META_SHIFT_ON else 0) or (if (alt) KeyEvent.META_ALT_ON else 0)
-        currentInputConnection?.sendKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, code, 0, mods))
-        currentInputConnection?.sendKeyEvent(KeyEvent(KeyEvent.ACTION_UP, code, 0, mods))
+        currentInputConnection?.sendKeyEvent(KeyEvent(0L, 0L, KeyEvent.ACTION_DOWN, code, 0, mods))
+        currentInputConnection?.sendKeyEvent(KeyEvent(0L, 0L, KeyEvent.ACTION_UP, code, 0, mods))
         ctrl = false; alt = false
         refresh()
     }
@@ -214,8 +214,8 @@ class DevKeysImeService : InputMethodService() {
     private fun keyButton(label: String, weight: Float, active: Boolean, size: Float, action: () -> Unit): View =
         Button(this).apply {
             text = label; textSize = size
-            setTextColor(if (active) accentText else text)
-            typeface = Typeface.create("monospace", Typeface.MEDIUM)
+            setTextColor(if (active) accentText else this@DevKeysImeService.text)
+            typeface = Typeface.create("monospace", Typeface.NORMAL)
             isAllCaps = false; minWidth = 0; minimumWidth = 0; minHeight = 0; minimumHeight = 0
             includeFontPadding = false
             background = GradientDrawable().apply {
