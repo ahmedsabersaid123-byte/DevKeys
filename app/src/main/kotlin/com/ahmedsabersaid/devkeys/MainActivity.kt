@@ -135,7 +135,7 @@ class MainActivity : Activity() {
         textSize = 14f
         isAllCaps = false
         typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
-        setTextColor(if (primary) bg else text)
+        setTextColor(if (primary) bg else Color.rgb(221, 228, 221))
         background = rounded(if (primary) green else surfaceHigh, 12)
         setPadding(dp(12), dp(5), dp(12), dp(5))
         setOnClickListener { action() }
