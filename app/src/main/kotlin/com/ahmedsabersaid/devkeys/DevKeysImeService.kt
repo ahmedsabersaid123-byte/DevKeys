@@ -71,12 +71,12 @@ class DevKeysImeService : InputMethodService() {
         if (code) {
             panel.addView(row(listOf("{", "}", "[", "]", "(", ")", "<", ">", ";", ":")))
             panel.addView(row(listOf("=", "+", "-", "*", "/", "&", "|", "!", "%", "#")))
-            panel.addView(row(listOf("$", "@", "'", "\"", "\\", "`", "_", "~", "^", "?")))
+            panel.addView(row(listOf("\\$", "@", "'", "\"", "\\", "`", "_", "~", "^", "?")))
         } else {
             panel.addView(row(listOf("1", "2", "3", "4", "5", "6", "7", "8", "9", "0")))
         }
         panel.addView(row(listOf("q", "w", "e", "r", "t", "y", "u", "i", "o", "p")))
-        panel.addView(row(listOf("a", "s", "d", "f", "g", "h", "j", "k", "l"), .0f))
+        panel.addView(row(listOf("a", "s", "d", "f", "g", "h", "j", "k", "l")))
         val third = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         third.addView(key("⇧", 1.25f, shifted, 14f) { shifted = !shifted; refresh() })
         listOf("z", "x", "c", "v", "b", "n", "m").forEach { letter ->
@@ -114,7 +114,7 @@ class DevKeysImeService : InputMethodService() {
         panel.addView(row(listOf("TAB", "ESC", "DEL", "⌫"), 0f))
     }
 
-    private fun row(labels: List<String>, ignored: Float = 0f): View {
+    private fun row(labels: List<String>): View {
         val line = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
