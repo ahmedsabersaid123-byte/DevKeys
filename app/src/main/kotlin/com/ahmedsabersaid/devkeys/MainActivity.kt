@@ -12,6 +12,7 @@ import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.widget.Button
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
 
 class MainActivity : Activity() {
@@ -24,12 +25,43 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        render()
+        renderSafely()
     }
 
     override fun onResume() {
         super.onResume()
-        if (::rootView.isInitialized) render()
+        if (::rootView.isInitialized) renderSafely()
+    }
+
+    private fun renderSafely() {
+        try {
+            render()
+        } catch (error: Throwable) {
+            showDiagnostic(error)
+        }
+    }
+
+    private fun showDiagnostic(error: Throwable) {
+        val details = buildString {
+            append(error.javaClass.name)
+            append("\\n")
+            append(error.message ?: "(no error message)")
+            append("\\n\\n")
+            append(error.stackTraceToString())
+        }
+        val message = TextView(this).apply {
+            text = details
+            textSize = 12f
+            setTextColor(Color.WHITE)
+            typeface = Typeface.MONOSPACE
+            setTextIsSelectable(true)
+            setPadding(dp(16), dp(16), dp(16), dp(16))
+        }
+        val screen = ScrollView(this).apply {
+            setBackgroundColor(bg)
+            addView(message)
+        }
+        setContentView(screen)
     }
 
     private lateinit var rootView: LinearLayout
