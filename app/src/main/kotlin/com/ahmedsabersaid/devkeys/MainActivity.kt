@@ -132,14 +132,25 @@ class MainActivity : Activity() {
     }
 
     private fun isImeEnabled(): Boolean {
-        val id = "$packageName/.DevKeysImeService"
-        val enabled = Settings.Secure.getString(contentResolver, Settings.Secure.ENABLED_INPUT_METHODS) ?: return false
-        return enabled.split(':').any { it.startsWith(id) }
+        // Android restricts direct reads of ENABLED_INPUT_METHODS for apps
+        // targeting newer SDKs. Use the public InputMethodManager API instead.
+        val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+        return imm.enabledInputMethodList.any {
+            it.packageName == packageName && it.serviceName.endsWith(".DevKeysImeService")
+        }
     }
 
     private fun isImeSelected(): Boolean {
-        val selected = Settings.Secure.getString(contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD) ?: return false
-        return selected.startsWith("$packageName/.DevKeysImeService")
+        // DEFAULT_INPUT_METHOD may also be restricted by Android on newer targets.
+        return try {
+            val selected = Settings.Secure.getString(
+                contentResolver,
+                Settings.Secure.DEFAULT_INPUT_METHOD
+            ) ?: return false
+            selected.startsWith("$packageName/.DevKeysImeService")
+        } catch (_: SecurityException) {
+            false
+        }
     }
 
     private fun column(padding: Int) = LinearLayout(this).apply {
