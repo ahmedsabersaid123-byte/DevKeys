@@ -23,3 +23,6 @@ The Android project will use Gradle and Android SDK. A successful GitHub Actions
 ## Privacy
 
 Clipboard history and snippets are intended to remain on-device. Password and other sensitive input fields must not be collected by the keyboard.
+
+
+Android builds generate `app/src/main/assets/stitch/tailwind.css` from the local Stitch HTML sources before packaging. The app pages use this bundled stylesheet instead of loading Tailwind from a CDN.
