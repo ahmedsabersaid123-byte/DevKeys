@@ -81,6 +81,7 @@ class DevKeysImeService : InputMethodService() {
                 // This prevents the demo/editor wrapper from consuming the keyboard viewport.
                 view.evaluateJavascript("""
                     (function() {
+                      try {
                       window.onerror = function(message, source, line, column) {
                         if (window.DevKeysImeBridge) DevKeysImeBridge.reportError(String(message) + ' — ' + line + ':' + column);
                       };
