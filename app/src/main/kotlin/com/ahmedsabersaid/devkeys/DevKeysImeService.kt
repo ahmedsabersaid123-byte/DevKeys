@@ -82,51 +82,112 @@ class DevKeysImeService : InputMethodService() {
                 view.evaluateJavascript("""
                     (function() {
                       window.onerror = function(message, source, line, column) {
-                        if (window.DevKeysImeBridge) DevKeysImeBridge.reportError(String(message) + ' — ' + line + ':' + column);
+                        if (window.DevKeysImeBridge) DevKeysImeBridge.reportError('JavaScript: ' + String(message) + ' — ' + line + ':' + column);
                       };
                       window.onunhandledrejection = function(event) {
                         if (window.DevKeysImeBridge) DevKeysImeBridge.reportError('Promise: ' + String(event.reason));
                       };
-                      document.documentElement.style.cssText += ';width:100%;height:100%;overflow:hidden';
-                      document.body.classList.add('ime-mode');
-                      var root = document.body.firstElementChild;
+
+                      var html = document.documentElement;
+                      var body = document.body;
+                      var root = body ? body.firstElementChild : null;
                       var dock = document.getElementById('keyboard-dock');
                       var code = document.getElementById('panel-code');
-                      if (root) {
-                        root.style.setProperty('display','flex','important');
-                        root.style.setProperty('flex-direction','column','important');
-                        root.style.setProperty('justify-content','flex-end','important');
-                        root.style.setProperty('width','100%','important');
-                        root.style.setProperty('height','100%','important');
-                        root.style.setProperty('min-height','0','important');
-                        root.style.setProperty('max-width','none','important');
-                        root.style.setProperty('overflow','hidden','important');
-                        if (root.firstElementChild) root.firstElementChild.style.setProperty('display','none','important');
+                      if (!html || !body || !root || !dock || !code) {
+                        var missing = 'IME missing nodes: html=' + !!html + ', body=' + !!body +
+                          ', root=' + !!root + ', dock=' + !!dock + ', code=' + !!code;
+                        if (window.DevKeysImeBridge) DevKeysImeBridge.reportError(missing);
+                        return missing;
                       }
-                      if (dock) {
-                        dock.style.setProperty('display','flex','important');
-                        dock.style.setProperty('flex-direction','column','important');
-                        dock.style.setProperty('justify-content','flex-end','important');
-                        dock.style.setProperty('flex','1 1 auto','important');
-                        dock.style.setProperty('width','100%','important');
-                        dock.style.setProperty('min-height','0','important');
-                        dock.style.setProperty('overflow','hidden','important');
-                        dock.style.setProperty('box-sizing','border-box','important');
-                        dock.style.setProperty('padding-bottom','12px','important');
+
+                      // Use the measured WebView viewport and keep the original Stitch dock as the only visible zone.
+                      html.style.setProperty('width', '100%', 'important');
+                      html.style.setProperty('height', '100%', 'important');
+                      html.style.setProperty('min-height', '0', 'important');
+                      html.style.setProperty('overflow', 'hidden', 'important');
+                      body.classList.add('ime-mode');
+                      body.style.setProperty('width', '100%', 'important');
+                      body.style.setProperty('height', '100%', 'important');
+                      body.style.setProperty('min-height', '0', 'important');
+                      body.style.setProperty('margin', '0', 'important');
+                      body.style.setProperty('overflow', 'hidden', 'important');
+
+                      root.style.setProperty('display', 'flex', 'important');
+                      root.style.setProperty('flex-direction', 'column', 'important');
+                      root.style.setProperty('justify-content', 'flex-end', 'important');
+                      root.style.setProperty('width', '100%', 'important');
+                      root.style.setProperty('height', '100%', 'important');
+                      root.style.setProperty('min-height', '0', 'important');
+                      root.style.setProperty('max-height', '100%', 'important');
+                      root.style.setProperty('max-width', 'none', 'important');
+                      root.style.setProperty('margin', '0', 'important');
+                      root.style.setProperty('overflow', 'hidden', 'important');
+
+                      // Hide only the Stitch demo/editor region. The keyboard dock remains visible.
+                      if (root.firstElementChild) {
+                        root.firstElementChild.style.setProperty('display', 'none', 'important');
                       }
-                      if (!root || !dock || !code) return 'MISSING root=' + !!root + ' dock=' + !!dock + ' code=' + !!code;
-                      if (code) {
-                        code.hidden = false;
-                        code.style.setProperty('display','flex','important');
-                        code.style.setProperty('flex-direction','column','important');
-                        code.style.setProperty('width','100%','important');
-                        code.style.setProperty('flex','0 0 auto','important');
-                      }
-                      return 'OK dock=' + dock.getBoundingClientRect().height + ' code=' + code.getBoundingClientRect().height + ' viewport=' + window.innerHeight;
+
+                      dock.hidden = false;
+                      dock.style.setProperty('display', 'flex', 'important');
+                      dock.style.setProperty('visibility', 'visible', 'important');
+                      dock.style.setProperty('opacity', '1', 'important');
+                      dock.style.setProperty('flex-direction', 'column', 'important');
+                      dock.style.setProperty('justify-content', 'flex-start', 'important');
+                      dock.style.setProperty('flex', '1 1 auto', 'important');
+                      dock.style.setProperty('width', '100%', 'important');
+                      dock.style.setProperty('height', '100%', 'important');
+                      dock.style.setProperty('min-height', '0', 'important');
+                      dock.style.setProperty('max-height', '100%', 'important');
+                      dock.style.setProperty('overflow-y', 'auto', 'important');
+                      dock.style.setProperty('overflow-x', 'hidden', 'important');
+                      dock.style.setProperty('box-sizing', 'border-box', 'important');
+                      dock.style.setProperty('padding-bottom', '12px', 'important');
+
+                      var nav = dock.querySelector('nav');
+                      var modifiers = dock.querySelector('[aria-label="Persistent modifier bar"]');
+                      [nav, modifiers].forEach(function(el) {
+                        if (!el) return;
+                        el.style.setProperty('display', 'flex', 'important');
+                        el.style.setProperty('visibility', 'visible', 'important');
+                        el.style.setProperty('flex', '0 0 auto', 'important');
+                      });
+
+                      code.hidden = false;
+                      code.style.setProperty('display', 'flex', 'important');
+                      code.style.setProperty('visibility', 'visible', 'important');
+                      code.style.setProperty('opacity', '1', 'important');
+                      code.style.setProperty('flex-direction', 'column', 'important');
+                      code.style.setProperty('flex', '0 0 auto', 'important');
+                      code.style.setProperty('width', '100%', 'important');
+                      code.style.setProperty('max-height', 'none', 'important');
+                      code.style.setProperty('transform', 'none', 'important');
+                      dock.scrollTop = 0;
+
+                      // Recheck after WebView has completed layout; report invisible/zero-sized nodes on-device.
+                      requestAnimationFrame(function() {
+                        requestAnimationFrame(function() {
+                          var r = root.getBoundingClientRect();
+                          var d = dock.getBoundingClientRect();
+                          var p = code.getBoundingClientRect();
+                          var cs = window.getComputedStyle(code);
+                          var message = 'IME layout: viewport=' + window.innerWidth + 'x' + window.innerHeight +
+                            ', root=' + Math.round(r.width) + 'x' + Math.round(r.height) +
+                            ', dock=' + Math.round(d.width) + 'x' + Math.round(d.height) +
+                            ', code=' + Math.round(p.width) + 'x' + Math.round(p.height) +
+                            ', display=' + cs.display + ', visibility=' + cs.visibility +
+                            ', children=' + code.children.length;
+                          console.info(message);
+                          if (r.width < 1 || r.height < 1 || d.width < 1 || d.height < 1 ||
+                              p.width < 1 || p.height < 1 || cs.display === 'none' || cs.visibility === 'hidden') {
+                            if (window.DevKeysImeBridge) DevKeysImeBridge.reportError(message);
+                          }
+                        });
+                      });
+                      return 'IME layout setup applied';
                     })();
                 """.trimIndent(), { result ->
                     Log.i("DevKeysIME", "IME DOM check: " + result)
-                    if (result == null || result.contains("MISSING")) showDiagnostic("فحص واجهة الكيبورد: " + result)
                 })
             }
         }
