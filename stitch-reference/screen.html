@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DevKeys — Settings &amp; Support</title>
+  <title>DevKeys — Welcome &amp; Onboarding</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -114,9 +114,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </style>
 </head>
 <body class="bg-surface-dim text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
-  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
-    <!-- Shared App Header -->
-    <header class="px-page-margin pt-gutter-md pb-gutter-md border-b border-outline-variant bg-surface-container-low flex flex-col gap-gutter-md">
+  <div id="app-root" class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col justify-between p-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Bar: Status + Step Indicator + Skip -->
+    <header class="flex flex-col gap-gutter-lg">
       <div class="flex items-center justify-between text-on-surface-variant font-mono text-mono-sm font-medium">
         <span class="tabular-nums">9:41</span>
         <div class="flex items-center gap-gutter-sm">
@@ -129,208 +129,178 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="flex items-center justify-between gap-gutter-md">
         <div class="flex items-center gap-gutter-sm">
           <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary-container text-on-primary-container font-mono text-mono-md font-semibold">&gt;_</span>
-          <div class="flex flex-col">
-            <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Settings &amp; Support</h1>
-            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm font-medium text-outline">DevKeys v2.4.0</span>
-          </div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">DevKeys</span>
         </div>
-        <a href="../devkeys-studio/DevKeysStudio.html" class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high border border-outline-variant font-label text-label-sm font-medium text-primary">Keyboard Studio</a>
+        <div class="flex items-center gap-gutter-md">
+          <div id="step-dots" class="flex items-center gap-gutter-xs" aria-label="Onboarding progress">
+            <span data-dot="0" class="w-5 h-1.5 rounded-full bg-primary transition-colors duration-panel-switch"></span>
+            <span data-dot="1" class="w-2 h-1.5 rounded-full bg-outline-variant transition-colors duration-panel-switch"></span>
+            <span data-dot="2" class="w-2 h-1.5 rounded-full bg-outline-variant transition-colors duration-panel-switch"></span>
+          </div>
+          <a href="../home-dashboard/HomeDashboard.html" class="px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:text-on-surface font-label text-label-sm font-medium">Skip</a>
+        </div>
       </div>
     </header>
 
-    <main class="flex-1 p-page-margin flex flex-col gap-gutter-lg">
-      <!-- 1. Appearance -->
-      <section class="flex flex-col gap-gutter-xs">
-        <h2 data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-primary px-gutter-xs">Appearance</h2>
-        <div class="rounded-md bg-surface-container-low border border-outline-variant divide-y divide-outline-variant">
-          <a href="../theme-rgb-studio/ThemeRgbStudio.html" class="px-gutter-lg py-gutter-md flex items-center justify-between hover:bg-surface-container">
-            <div class="flex flex-col">
-              <span class="font-label text-label-lg text-on-surface">Themes &amp; RGB Lighting</span>
-              <span class="font-body text-body-sm text-on-surface-variant">Pure White, Classic Gray, Dark &amp; Reactive RGB</span>
+    <!-- Main Step Content -->
+    <main class="flex-1 flex flex-col justify-center py-section gap-gutter-xl">
+      <!-- STEP 1: Welcome -->
+      <section id="step-0" class="flex flex-col gap-gutter-xl">
+        <div class="rounded-lg bg-surface-container border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="w-12 h-12 rounded-md bg-secondary-container border border-primary flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">keyboard</span>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface text-balance">A practical Android keyboard built for coding.</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Keep large, comfortable typing keys while reaching brackets, operators, cursor controls, and local clipboard snippets in one tap.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <div class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">translate</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">EN &amp; AR Ready</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Instant bilingual switch with RTL support.</span>
+          </div>
+          <div class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">lock</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Offline First</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Local clipboard &amp; on-device voice dictation.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2: Four Workspaces -->
+      <section id="step-1" hidden class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">Four focused workspaces.</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Letter positions stay identical between TYPE and CODE so your muscle memory never breaks.</p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <div class="rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex items-start gap-gutter-md">
+            <span class="w-9 h-9 rounded bg-secondary-container text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">keyboard</span>
+            </span>
+            <div class="flex flex-col gap-gutter-2xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">TYPE — Everyday Keyboard</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Full QWERTY, Arabic layout, persistent number row, and spacious touch targets.</span>
             </div>
-            <span class="material-symbols-outlined text-title-md text-outline" aria-hidden="true">chevron_right</span>
+          </div>
+
+          <div class="rounded-md bg-surface-container border border-primary p-gutter-lg flex items-start gap-gutter-md">
+            <span class="w-9 h-9 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">code</span>
+            </span>
+            <div class="flex flex-col gap-gutter-2xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">CODE — Programming Keyboard</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">30+ direct-access symbols (<span class="font-mono text-primary">{ } [ ] =&gt; ;</span>) above unchanged letters.</span>
+            </div>
+          </div>
+
+          <div class="rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex items-start gap-gutter-md">
+            <span class="w-9 h-9 rounded bg-secondary-container text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">gamepad</span>
+            </span>
+            <div class="flex flex-col gap-gutter-2xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">CONTROL — Cursor &amp; Editing</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Drag touchpad, word-jump arrows, Shift selection, Undo, Redo, and Copy/Paste.</span>
+            </div>
+          </div>
+
+          <div class="rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex items-start gap-gutter-md">
+            <span class="w-9 h-9 rounded bg-secondary-container text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_paste</span>
+            </span>
+            <div class="flex flex-col gap-gutter-2xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">CLIPBOARD — Clips &amp; Snippets</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Pinned history and reusable React, Git, SQL, and Shell snippets stored locally.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 3: Ready to Set Up -->
+      <section id="step-2" hidden class="flex flex-col gap-gutter-xl">
+        <div class="rounded-lg bg-surface-container border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="w-12 h-12 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">check_circle</span>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">Enable DevKeys on your device.</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Next, complete the two-step Android keyboard activation or jump straight into the companion studio to customize themes and layouts.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <a href="../setup-activation/SetupActivation.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-lg rounded bg-primary-container text-on-primary-container font-label font-semibold hover:bg-primary transition-colors duration-key-press">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings_suggest</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Start Android Setup</span>
           </a>
-          <a href="../font-studio/FontStudio.html" class="px-gutter-lg py-gutter-md flex items-center justify-between hover:bg-surface-container">
-            <div class="flex flex-col">
-              <span class="font-label text-label-lg text-on-surface">Font Family &amp; Size</span>
-              <span class="font-body text-body-sm text-on-surface-variant">Spline Sans Mono · 15px · Crisp symbols</span>
-            </div>
-            <span class="material-symbols-outlined text-title-md text-outline" aria-hidden="true">chevron_right</span>
+          <a href="../home-dashboard/HomeDashboard.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-lg rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-container-highest transition-colors duration-key-press">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Open Home Dashboard</span>
           </a>
-        </div>
-      </section>
-
-      <!-- 2. Keyboard & 3. Typing & Feedback -->
-      <section class="flex flex-col gap-gutter-xs">
-        <h2 data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-primary px-gutter-xs">Keyboard &amp; Typing Feedback</h2>
-        <div class="rounded-md bg-surface-container-low border border-outline-variant divide-y divide-outline-variant p-gutter-md flex flex-col gap-gutter-md">
-          <div class="flex items-center justify-between">
-            <div class="flex flex-col">
-              <span class="font-label text-label-lg text-on-surface">Key Height &amp; Spacing</span>
-              <span class="font-body text-body-sm text-on-surface-variant">46px height · 5px spacing · 340ms hold</span>
-            </div>
-            <a href="../tools-manager/ToolsManager.html" class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high border border-outline-variant font-label text-label-sm font-medium text-on-surface">Adjust</a>
-          </div>
-          <div class="pt-gutter-md flex items-center justify-between">
-            <div class="flex flex-col">
-              <span class="font-label text-label-lg text-on-surface">Vibration Feedback</span>
-              <span class="font-body text-body-sm text-on-surface-variant">Tactile haptic pulse on key press</span>
-            </div>
-            <button id="toggle-haptic" type="button" aria-pressed="true" class="px-gutter-sm py-gutter-2xs rounded-full bg-secondary-container border border-primary font-label text-label-sm font-medium text-on-secondary-container">On</button>
-          </div>
-          <div class="pt-gutter-md flex items-center justify-between">
-            <div class="flex flex-col">
-              <span class="font-label text-label-lg text-on-surface">Key Press Animations</span>
-              <span class="font-body text-body-sm text-on-surface-variant">Tactile spring travel &amp; glow</span>
-            </div>
-            <button id="toggle-anim" type="button" aria-pressed="true" class="px-gutter-sm py-gutter-2xs rounded-full bg-secondary-container border border-primary font-label text-label-sm font-medium text-on-secondary-container">Spring</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. Voice & Language -->
-      <section class="flex flex-col gap-gutter-xs">
-        <h2 data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-primary px-gutter-xs">Voice &amp; Language</h2>
-        <a href="../voice-studio/VoiceStudio.html" class="rounded-md bg-surface-container-low border border-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between hover:bg-surface-container">
-          <div class="flex flex-col">
-            <span class="font-label text-label-lg text-on-surface">Arabic &amp; English Voice Preferences</span>
-            <span class="font-body text-body-sm text-on-surface-variant">EN: Offline Ready · AR: Pack Unavailable</span>
-          </div>
-          <span class="material-symbols-outlined text-title-md text-outline" aria-hidden="true">chevron_right</span>
-        </a>
-      </section>
-
-      <!-- 5. Privacy -->
-      <section id="privacy" class="flex flex-col gap-gutter-xs">
-        <h2 data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-primary px-gutter-xs">Privacy</h2>
-        <div class="rounded-md bg-surface-container-low border border-outline-variant divide-y divide-outline-variant p-gutter-md flex flex-col gap-gutter-md">
-          <div class="flex items-center justify-between gap-gutter-sm">
-            <div class="flex flex-col">
-              <span class="font-label text-label-lg text-on-surface">Local Clipboard Storage</span>
-              <span class="font-body text-body-sm text-on-surface-variant">Keep copied clips strictly on-device; never synced</span>
-            </div>
-            <button id="toggle-local-clip" type="button" aria-pressed="true" class="shrink-0 px-gutter-sm py-gutter-2xs rounded-full bg-secondary-container border border-primary font-label text-label-sm font-medium text-on-secondary-container">Local Only</button>
-          </div>
-          <div class="pt-gutter-md flex items-center justify-between gap-gutter-sm">
-            <div class="flex flex-col">
-              <span class="font-label text-label-lg text-on-surface">Sensitive-Field Protection</span>
-              <span class="font-body text-body-sm text-on-surface-variant">Disable clipboard capture &amp; learning in password fields</span>
-            </div>
-            <button id="toggle-sensitive" type="button" aria-pressed="true" class="shrink-0 px-gutter-sm py-gutter-2xs rounded-full bg-secondary-container border border-primary font-label text-label-sm font-medium text-on-secondary-container">Protected</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- 6. About & Support + System States Inspector -->
-      <section id="support" class="flex flex-col gap-gutter-xs">
-        <h2 data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-primary px-gutter-xs">About &amp; Support</h2>
-        <div class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
-          <div class="flex items-center justify-between">
-            <span class="font-label text-label-lg text-on-surface">DevKeys Keyboard Studio</span>
-            <span class="font-mono text-mono-sm font-medium text-primary">v2.4.0</span>
-          </div>
-          <p class="font-body text-body-sm text-on-surface-variant">Offline-first Android programming keyboard. Need setup help? Visit <a href="../setup-activation/SetupActivation.html" class="text-primary underline">Setup &amp; Activation</a>.</p>
-
-          <!-- System States Preview (Loading / Error / Success / Empty) -->
-          <div class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-outline-variant">
-            <span class="font-label text-label-sm font-medium text-outline">Diagnostic State Preview</span>
-            <div class="grid grid-cols-4 gap-gutter-xs">
-              <button type="button" data-state="success" class="state-btn py-gutter-2xs rounded bg-surface-container border border-outline-variant font-mono text-mono-sm text-on-surface-variant">Success</button>
-              <button type="button" data-state="loading" class="state-btn py-gutter-2xs rounded bg-surface-container border border-outline-variant font-mono text-mono-sm text-on-surface-variant">Loading</button>
-              <button type="button" data-state="error" class="state-btn py-gutter-2xs rounded bg-surface-container border border-outline-variant font-mono text-mono-sm text-on-surface-variant">Error</button>
-              <button type="button" data-state="empty" class="state-btn py-gutter-2xs rounded bg-surface-container border border-outline-variant font-mono text-mono-sm text-on-surface-variant">Empty</button>
-            </div>
-            <div id="state-banner" hidden class="rounded p-gutter-sm border font-body text-body-sm"></div>
-          </div>
-
-          <!-- Reset Settings -->
-          <button id="btn-open-reset" type="button" class="w-full py-gutter-sm rounded bg-tertiary-container text-on-tertiary-container font-label text-label-lg font-semibold">Reset All Settings</button>
         </div>
       </section>
     </main>
 
-    <!-- Reset Confirmation Modal -->
-    <div id="reset-modal" hidden role="dialog" aria-modal="true" aria-label="Confirm Reset" class="fixed inset-0 z-50 bg-surface-dim/80 flex items-center justify-center p-gutter-xl">
-      <div class="w-full max-w-[340px] rounded-lg bg-surface-container border border-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
-        <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Reset all DevKeys settings?</h3>
-        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">This restores the Midnight Graphite theme, default key geometry, and clears saved preferences.</p>
-        <div class="grid grid-cols-2 gap-gutter-sm">
-          <button id="btn-cancel-reset" type="button" class="py-gutter-sm rounded bg-surface-container-high border border-outline-variant font-label text-label-lg text-on-surface">Cancel</button>
-          <button id="btn-confirm-reset" type="button" class="py-gutter-sm rounded bg-tertiary-container text-on-tertiary-container font-label text-label-lg font-semibold">Reset</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Shared Bottom Navigation -->
-    <nav aria-label="Primary Navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-surface-container-lowest border-t border-outline-variant px-gutter-md py-gutter-sm grid grid-cols-4 gap-gutter-xs">
-      <a href="../home-dashboard/HomeDashboard.html" class="flex flex-col items-center justify-center gap-gutter-2xs py-gutter-xs rounded text-on-surface-variant hover:text-on-surface">
-        <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
-        <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium">Home</span>
-      </a>
-      <a href="../customize-hub/CustomizeHub.html" class="flex flex-col items-center justify-center gap-gutter-2xs py-gutter-xs rounded text-on-surface-variant hover:text-on-surface">
-        <span class="material-symbols-outlined text-title-md" aria-hidden="true">palette</span>
-        <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium">Customize</span>
-      </a>
-      <a href="../tools-manager/ToolsManager.html" class="flex flex-col items-center justify-center gap-gutter-2xs py-gutter-xs rounded text-on-surface-variant hover:text-on-surface">
-        <span class="material-symbols-outlined text-title-md" aria-hidden="true">widgets</span>
-        <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium">Tools</span>
-      </a>
-      <a href="../app-settings/AppSettings.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-2xs py-gutter-xs rounded bg-secondary-container text-on-secondary-container">
-        <span class="material-symbols-outlined text-title-md text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">settings</span>
-        <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium">Settings</span>
-      </a>
-    </nav>
+    <!-- Bottom Stepper Actions -->
+    <footer id="onboarding-footer" class="flex items-center justify-between gap-gutter-md pt-gutter-md border-t border-outline-variant">
+      <button id="btn-prev" type="button" disabled class="px-gutter-lg py-gutter-md rounded bg-surface-container text-outline border border-outline-variant font-label text-label-lg opacity-50 cursor-not-allowed">Back</button>
+      <span id="step-counter" data-design-text-token="mono-sm" class="font-mono text-mono-sm font-medium text-on-surface-variant tabular-nums">Step 1 of 3</span>
+      <button id="btn-next" type="button" class="px-gutter-xl py-gutter-md rounded bg-primary-container text-on-primary-container font-label text-label-lg font-semibold hover:bg-primary transition-colors duration-key-press">Continue</button>
+    </footer>
   </div>
 
   <script>
     (function () {
-      const bindToggle = (id, onLabel, offLabel) => {
-        const el = document.getElementById(id);
-        el.addEventListener('click', () => {
-          const next = el.getAttribute('aria-pressed') !== 'true';
-          el.setAttribute('aria-pressed', next ? 'true' : 'false');
-          el.textContent = next ? onLabel : offLabel;
-          el.className = next
-            ? 'shrink-0 px-gutter-sm py-gutter-2xs rounded-full bg-secondary-container border border-primary font-label text-label-sm font-medium text-on-secondary-container'
-            : 'shrink-0 px-gutter-sm py-gutter-2xs rounded-full bg-surface-container-high border border-outline-variant font-label text-label-sm font-medium text-on-surface-variant';
-        });
-      };
-      bindToggle('toggle-haptic', 'On', 'Off');
-      bindToggle('toggle-anim', 'Spring', 'Flat');
-      bindToggle('toggle-local-clip', 'Local Only', 'Paused');
-      bindToggle('toggle-sensitive', 'Protected', 'Standard');
+      let step = 0;
+      const total = 3;
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const counter = document.getElementById('step-counter');
+      const footer = document.getElementById('onboarding-footer');
 
-      const banner = document.getElementById('state-banner');
-      document.querySelectorAll('.state-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const s = btn.dataset.state;
-          banner.hidden = false;
-          if (s === 'success') {
-            banner.className = 'rounded p-gutter-sm border bg-secondary-container border-primary text-on-secondary-container font-body text-body-sm';
-            banner.textContent = 'Success: Offline voice model and local settings verified.';
-          } else if (s === 'loading') {
-            banner.className = 'rounded p-gutter-sm border bg-surface-container border-outline-variant text-on-surface font-body text-body-sm';
-            banner.textContent = 'Loading: Checking on-device Arabic speech pack...';
-          } else if (s === 'error') {
-            banner.className = 'rounded p-gutter-sm border bg-error-container border-error text-on-error-container font-body text-body-sm';
-            banner.textContent = 'Error: Arabic offline pack unavailable without network.';
-          } else {
-            banner.className = 'rounded p-gutter-sm border bg-surface-container-high border-outline-variant text-on-surface-variant font-body text-body-sm';
-            banner.textContent = 'Empty: No custom quick-action overrides saved yet.';
+      function renderStep() {
+        for (let i = 0; i < total; i++) {
+          document.getElementById(`step-${i}`).hidden = i !== step;
+          const dot = document.querySelector(`[data-dot="${i}"]`);
+          if (dot) {
+            dot.className = i === step
+              ? 'w-5 h-1.5 rounded-full bg-primary transition-colors duration-panel-switch'
+              : 'w-2 h-1.5 rounded-full bg-outline-variant transition-colors duration-panel-switch';
           }
-        });
+        }
+        counter.textContent = `Step ${step + 1} of ${total}`;
+        btnPrev.disabled = step === 0;
+        btnPrev.className = step === 0
+          ? 'px-gutter-lg py-gutter-md rounded bg-surface-container text-outline border border-outline-variant font-label text-label-lg opacity-50 cursor-not-allowed'
+          : 'px-gutter-lg py-gutter-md rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-highest';
+
+        if (step === total - 1) {
+          footer.hidden = true;
+        } else {
+          footer.hidden = false;
+          btnNext.textContent = step === total - 2 ? 'Finish Tour' : 'Continue';
+        }
+      }
+
+      btnPrev.addEventListener('click', () => {
+        if (step > 0) {
+          step--;
+          renderStep();
+        }
       });
 
-      const modal = document.getElementById('reset-modal');
-      document.getElementById('btn-open-reset').addEventListener('click', () => { modal.hidden = false; });
-      document.getElementById('btn-cancel-reset').addEventListener('click', () => { modal.hidden = true; });
-      document.getElementById('btn-confirm-reset').addEventListener('click', () => {
-        try { localStorage.removeItem('devkeys_app_state_v1'); } catch (_) {}
-        modal.hidden = true;
-        banner.hidden = false;
-        banner.className = 'rounded p-gutter-sm border bg-secondary-container border-primary text-on-secondary-container font-body text-body-sm';
-        banner.textContent = 'Success: All DevKeys settings restored to defaults.';
+      btnNext.addEventListener('click', () => {
+        if (step < total - 1) {
+          step++;
+          renderStep();
+        }
       });
+
+      renderStep();
     })();
   </script>
 
