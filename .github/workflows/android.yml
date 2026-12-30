@@ -32,6 +32,14 @@ jobs:
         with:
           gradle-version: "8.11.1"
 
+      - name: Set up Node for offline UI CSS
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Bundle Stitch Tailwind styles locally
+        run: npx --yes tailwindcss@3.4.17 --config tailwind.config.cjs --input tailwind.input.css --output app/src/main/assets/stitch/tailwind.css --minify
+
       - name: Build debug APK
         run: gradle --no-daemon assembleDebug
 
