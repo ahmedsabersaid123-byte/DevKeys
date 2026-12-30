@@ -9,6 +9,7 @@ import android.view.ViewGroup
 import android.view.inputmethod.InputConnection
 import android.webkit.JavascriptInterface
 import android.webkit.WebChromeClient
+import android.webkit.WebViewClient
 import android.webkit.WebSettings
 import android.webkit.WebView
 
@@ -36,6 +37,51 @@ class DevKeysImeService : InputMethodService() {
         }
         web.addJavascriptInterface(ImeBridge(), "DevKeysImeBridge")
         web.webChromeClient = WebChromeClient()
+        web.webViewClient = object : WebViewClient() {
+            override fun onPageFinished(view: WebView, url: String) {
+                super.onPageFinished(view, url)
+                // Apply the IME host layout after the Stitch document has actually loaded.
+                // This prevents the demo/editor wrapper from consuming the keyboard viewport.
+                view.evaluateJavascript("""
+                    (function() {
+                      document.documentElement.style.cssText += ';width:100%;height:100%;overflow:hidden';
+                      document.body.classList.add('ime-mode');
+                      var root = document.body.firstElementChild;
+                      var dock = document.getElementById('keyboard-dock');
+                      var code = document.getElementById('panel-code');
+                      if (root) {
+                        root.style.setProperty('display','flex','important');
+                        root.style.setProperty('flex-direction','column','important');
+                        root.style.setProperty('justify-content','flex-end','important');
+                        root.style.setProperty('width','100%','important');
+                        root.style.setProperty('height','100%','important');
+                        root.style.setProperty('min-height','0','important');
+                        root.style.setProperty('max-width','none','important');
+                        root.style.setProperty('overflow','hidden','important');
+                        if (root.firstElementChild) root.firstElementChild.style.setProperty('display','none','important');
+                      }
+                      if (dock) {
+                        dock.style.setProperty('display','flex','important');
+                        dock.style.setProperty('flex-direction','column','important');
+                        dock.style.setProperty('justify-content','flex-end','important');
+                        dock.style.setProperty('flex','1 1 auto','important');
+                        dock.style.setProperty('width','100%','important');
+                        dock.style.setProperty('min-height','0','important');
+                        dock.style.setProperty('overflow','hidden','important');
+                        dock.style.setProperty('box-sizing','border-box','important');
+                        dock.style.setProperty('padding-bottom','12px','important');
+                      }
+                      if (code) {
+                        code.hidden = false;
+                        code.style.setProperty('display','flex','important');
+                        code.style.setProperty('flex-direction','column','important');
+                        code.style.setProperty('width','100%','important');
+                        code.style.setProperty('flex','0 0 auto','important');
+                      }
+                    })();
+                """.trimIndent(), null)
+            }
+        }
         web.loadUrl("file:///android_asset/stitch/keyboard-ime.html")
         // Give the complete Stitch keyboard dock a stable IME height.
         // The HTML itself handles the device width and the keyboard's internal layout.
