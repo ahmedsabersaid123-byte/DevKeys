@@ -326,6 +326,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     html, body { width:100%; height:100%; margin:0; overflow:hidden; overscroll-behavior:none; }
     body > div:first-child { width:100% !important; max-width:none !important; height:100dvh !important; min-height:0 !important; max-height:100dvh !important; box-sizing:border-box; overflow:hidden; }
     body > div:first-child > main { min-height:0 !important; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; }
+
+    /* Preview dock alignment: centered with breathing room below, without page bounce. */
+    body:not(.ime-mode) #keyboard-dock {
+      width:calc(100% - 20px) !important;
+      max-width:430px;
+      margin:0 auto 14px !important;
+      border-radius:10px;
+      overflow:hidden;
+      box-sizing:border-box;
+    }
 </style>
 </head>
 <body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
