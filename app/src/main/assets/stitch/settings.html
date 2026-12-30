@@ -1,0 +1,338 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevKeys — Settings &amp; Support</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4EDEA3',
+        'on-primary': '#003824',
+        'primary-container': '#10B981',
+        'on-primary-container': '#002113',
+        'secondary': '#9ED2B5',
+        'on-secondary': '#013824',
+        'secondary-container': '#21523C',
+        'on-secondary-container': '#C8FDDE',
+        'tertiary': '#FFB3AF',
+        'on-tertiary': '#650911',
+        'tertiary-container': '#A43A3A',
+        'on-tertiary-container': '#FFDAD7',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0E1511',
+        'on-background': '#DDE4DD',
+        'surface': '#0E1511',
+        'surface-dim': '#09100C',
+        'surface-bright': '#343B36',
+        'surface-container-lowest': '#09100C',
+        'surface-container-low': '#161D19',
+        'surface-container': '#1A211D',
+        'surface-container-high': '#242C27',
+        'surface-container-highest': '#2F3632',
+        'on-surface': '#DDE4DD',
+        'on-surface-variant': '#BBCABF',
+        'outline': '#86948A',
+        'outline-variant': '#3C4A42',
+        'inverse-surface': '#DDE4DD',
+        'inverse-on-surface': '#2B322D',
+        'inverse-primary': '#006C49',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'DEFAULT': '6px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-2xs': '2px',
+        'gutter-xs': '4px',
+        'gutter-sm': '6px',
+        'gutter-md': '8px',
+        'gutter-lg': '12px',
+        'gutter-xl': '16px',
+        'section': '24px',
+        'page-margin': '12px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['18px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'key-press': '60ms',
+        'key-release': '120ms',
+        'panel-switch': '180ms',
+      },
+      transitionDelay: {
+        'key-press': '0ms',
+        'key-release': '0ms',
+        'panel-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'key-press': 'ease-out',
+        'key-release': 'cubic-bezier(0.2, 0, 0, 1)',
+        'panel-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-dim text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Shared App Header -->
+    <header class="px-page-margin pt-gutter-md pb-gutter-md border-b border-outline-variant bg-surface-container-low flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between text-on-surface-variant font-mono text-mono-sm font-medium">
+        <span class="tabular-nums">9:41</span>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">signal_cellular_alt</span>
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">wifi</span>
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">battery_full</span>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary-container text-on-primary-container font-mono text-mono-md font-semibold">&gt;_</span>
+          <div class="flex flex-col">
+            <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Settings &amp; Support</h1>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm font-medium text-outline">DevKeys v2.4.0</span>
+          </div>
+        </div>
+        <a href="keyboard-studio.html" class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high border border-outline-variant font-label text-label-sm font-medium text-primary">Keyboard Studio</a>
+      </div>
+    </header>
+
+    <main class="flex-1 p-page-margin flex flex-col gap-gutter-lg">
+      <!-- 1. Appearance -->
+      <section class="flex flex-col gap-gutter-xs">
+        <h2 data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-primary px-gutter-xs">Appearance</h2>
+        <div class="rounded-md bg-surface-container-low border border-outline-variant divide-y divide-outline-variant">
+          <a href="customize.html" class="px-gutter-lg py-gutter-md flex items-center justify-between hover:bg-surface-container">
+            <div class="flex flex-col">
+              <span class="font-label text-label-lg text-on-surface">Themes &amp; RGB Lighting</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Pure White, Classic Gray, Dark &amp; Reactive RGB</span>
+            </div>
+            <span class="material-symbols-outlined text-title-md text-outline" aria-hidden="true">chevron_right</span>
+          </a>
+          <a href="font.html" class="px-gutter-lg py-gutter-md flex items-center justify-between hover:bg-surface-container">
+            <div class="flex flex-col">
+              <span class="font-label text-label-lg text-on-surface">Font Family &amp; Size</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Spline Sans Mono · 15px · Crisp symbols</span>
+            </div>
+            <span class="material-symbols-outlined text-title-md text-outline" aria-hidden="true">chevron_right</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 2. Keyboard & 3. Typing & Feedback -->
+      <section class="flex flex-col gap-gutter-xs">
+        <h2 data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-primary px-gutter-xs">Keyboard &amp; Typing Feedback</h2>
+        <div class="rounded-md bg-surface-container-low border border-outline-variant divide-y divide-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <div class="flex flex-col">
+              <span class="font-label text-label-lg text-on-surface">Key Height &amp; Spacing</span>
+              <span class="font-body text-body-sm text-on-surface-variant">46px height · 5px spacing · 340ms hold</span>
+            </div>
+            <a href="tools.html" class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high border border-outline-variant font-label text-label-sm font-medium text-on-surface">Adjust</a>
+          </div>
+          <div class="pt-gutter-md flex items-center justify-between">
+            <div class="flex flex-col">
+              <span class="font-label text-label-lg text-on-surface">Vibration Feedback</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Tactile haptic pulse on key press</span>
+            </div>
+            <button id="toggle-haptic" type="button" aria-pressed="true" class="px-gutter-sm py-gutter-2xs rounded-full bg-secondary-container border border-primary font-label text-label-sm font-medium text-on-secondary-container">On</button>
+          </div>
+          <div class="pt-gutter-md flex items-center justify-between">
+            <div class="flex flex-col">
+              <span class="font-label text-label-lg text-on-surface">Key Press Animations</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Tactile spring travel &amp; glow</span>
+            </div>
+            <button id="toggle-anim" type="button" aria-pressed="true" class="px-gutter-sm py-gutter-2xs rounded-full bg-secondary-container border border-primary font-label text-label-sm font-medium text-on-secondary-container">Spring</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Voice & Language -->
+      <section class="flex flex-col gap-gutter-xs">
+        <h2 data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-primary px-gutter-xs">Voice &amp; Language</h2>
+        <a href="voice.html" class="rounded-md bg-surface-container-low border border-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between hover:bg-surface-container">
+          <div class="flex flex-col">
+            <span class="font-label text-label-lg text-on-surface">Arabic &amp; English Voice Preferences</span>
+            <span class="font-body text-body-sm text-on-surface-variant">EN: Offline Ready · AR: Pack Unavailable</span>
+          </div>
+          <span class="material-symbols-outlined text-title-md text-outline" aria-hidden="true">chevron_right</span>
+        </a>
+      </section>
+
+      <!-- 5. Privacy -->
+      <section id="privacy" class="flex flex-col gap-gutter-xs">
+        <h2 data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-primary px-gutter-xs">Privacy</h2>
+        <div class="rounded-md bg-surface-container-low border border-outline-variant divide-y divide-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <span class="font-label text-label-lg text-on-surface">Local Clipboard Storage</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Keep copied clips strictly on-device; never synced</span>
+            </div>
+            <button id="toggle-local-clip" type="button" aria-pressed="true" class="shrink-0 px-gutter-sm py-gutter-2xs rounded-full bg-secondary-container border border-primary font-label text-label-sm font-medium text-on-secondary-container">Local Only</button>
+          </div>
+          <div class="pt-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col">
+              <span class="font-label text-label-lg text-on-surface">Sensitive-Field Protection</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Disable clipboard capture &amp; learning in password fields</span>
+            </div>
+            <button id="toggle-sensitive" type="button" aria-pressed="true" class="shrink-0 px-gutter-sm py-gutter-2xs rounded-full bg-secondary-container border border-primary font-label text-label-sm font-medium text-on-secondary-container">Protected</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. About & Support + System States Inspector -->
+      <section id="support" class="flex flex-col gap-gutter-xs">
+        <h2 data-design-text-token="label-sm" class="font-label text-label-sm font-medium text-primary px-gutter-xs">About &amp; Support</h2>
+        <div class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-lg text-on-surface">DevKeys Keyboard Studio</span>
+            <span class="font-mono text-mono-sm font-medium text-primary">v2.4.0</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant">Offline-first Android programming keyboard. Need setup help? Visit <a href="setup.html" class="text-primary underline">Setup &amp; Activation</a>.</p>
+
+          <!-- System States Preview (Loading / Error / Success / Empty) -->
+          <div class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-outline-variant">
+            <span class="font-label text-label-sm font-medium text-outline">Diagnostic State Preview</span>
+            <div class="grid grid-cols-4 gap-gutter-xs">
+              <button type="button" data-state="success" class="state-btn py-gutter-2xs rounded bg-surface-container border border-outline-variant font-mono text-mono-sm text-on-surface-variant">Success</button>
+              <button type="button" data-state="loading" class="state-btn py-gutter-2xs rounded bg-surface-container border border-outline-variant font-mono text-mono-sm text-on-surface-variant">Loading</button>
+              <button type="button" data-state="error" class="state-btn py-gutter-2xs rounded bg-surface-container border border-outline-variant font-mono text-mono-sm text-on-surface-variant">Error</button>
+              <button type="button" data-state="empty" class="state-btn py-gutter-2xs rounded bg-surface-container border border-outline-variant font-mono text-mono-sm text-on-surface-variant">Empty</button>
+            </div>
+            <div id="state-banner" hidden class="rounded p-gutter-sm border font-body text-body-sm"></div>
+          </div>
+
+          <!-- Reset Settings -->
+          <button id="btn-open-reset" type="button" class="w-full py-gutter-sm rounded bg-tertiary-container text-on-tertiary-container font-label text-label-lg font-semibold">Reset All Settings</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Reset Confirmation Modal -->
+    <div id="reset-modal" hidden role="dialog" aria-modal="true" aria-label="Confirm Reset" class="fixed inset-0 z-50 bg-surface-dim/80 flex items-center justify-center p-gutter-xl">
+      <div class="w-full max-w-[340px] rounded-lg bg-surface-container border border-outline-variant p-gutter-xl flex flex-col gap-gutter-md">
+        <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Reset all DevKeys settings?</h3>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">This restores the Midnight Graphite theme, default key geometry, and clears saved preferences.</p>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button id="btn-cancel-reset" type="button" class="py-gutter-sm rounded bg-surface-container-high border border-outline-variant font-label text-label-lg text-on-surface">Cancel</button>
+          <button id="btn-confirm-reset" type="button" class="py-gutter-sm rounded bg-tertiary-container text-on-tertiary-container font-label text-label-lg font-semibold">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shared Bottom Navigation -->
+    <nav aria-label="Primary Navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-surface-container-lowest border-t border-outline-variant px-gutter-md py-gutter-sm grid grid-cols-4 gap-gutter-xs">
+      <a href="home.html" class="flex flex-col items-center justify-center gap-gutter-2xs py-gutter-xs rounded text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium">Home</span>
+      </a>
+      <a href="customize.html" class="flex flex-col items-center justify-center gap-gutter-2xs py-gutter-xs rounded text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">palette</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium">Customize</span>
+      </a>
+      <a href="tools.html" class="flex flex-col items-center justify-center gap-gutter-2xs py-gutter-xs rounded text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">widgets</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium">Tools</span>
+      </a>
+      <a href="settings.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-2xs py-gutter-xs rounded bg-secondary-container text-on-secondary-container">
+        <span class="material-symbols-outlined text-title-md text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">settings</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium">Settings</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const bindToggle = (id, onLabel, offLabel) => {
+        const el = document.getElementById(id);
+        el.addEventListener('click', () => {
+          const next = el.getAttribute('aria-pressed') !== 'true';
+          el.setAttribute('aria-pressed', next ? 'true' : 'false');
+          el.textContent = next ? onLabel : offLabel;
+          el.className = next
+            ? 'shrink-0 px-gutter-sm py-gutter-2xs rounded-full bg-secondary-container border border-primary font-label text-label-sm font-medium text-on-secondary-container'
+            : 'shrink-0 px-gutter-sm py-gutter-2xs rounded-full bg-surface-container-high border border-outline-variant font-label text-label-sm font-medium text-on-surface-variant';
+        });
+      };
+      bindToggle('toggle-haptic', 'On', 'Off');
+      bindToggle('toggle-anim', 'Spring', 'Flat');
+      bindToggle('toggle-local-clip', 'Local Only', 'Paused');
+      bindToggle('toggle-sensitive', 'Protected', 'Standard');
+
+      const banner = document.getElementById('state-banner');
+      document.querySelectorAll('.state-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const s = btn.dataset.state;
+          banner.hidden = false;
+          if (s === 'success') {
+            banner.className = 'rounded p-gutter-sm border bg-secondary-container border-primary text-on-secondary-container font-body text-body-sm';
+            banner.textContent = 'Success: Offline voice model and local settings verified.';
+          } else if (s === 'loading') {
+            banner.className = 'rounded p-gutter-sm border bg-surface-container border-outline-variant text-on-surface font-body text-body-sm';
+            banner.textContent = 'Loading: Checking on-device Arabic speech pack...';
+          } else if (s === 'error') {
+            banner.className = 'rounded p-gutter-sm border bg-error-container border-error text-on-error-container font-body text-body-sm';
+            banner.textContent = 'Error: Arabic offline pack unavailable without network.';
+          } else {
+            banner.className = 'rounded p-gutter-sm border bg-surface-container-high border-outline-variant text-on-surface-variant font-body text-body-sm';
+            banner.textContent = 'Empty: No custom quick-action overrides saved yet.';
+          }
+        });
+      });
+
+      const modal = document.getElementById('reset-modal');
+      document.getElementById('btn-open-reset').addEventListener('click', () => { modal.hidden = false; });
+      document.getElementById('btn-cancel-reset').addEventListener('click', () => { modal.hidden = true; });
+      document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+        try { localStorage.removeItem('devkeys_app_state_v1'); } catch (_) {}
+        modal.hidden = true;
+        banner.hidden = false;
+        banner.className = 'rounded p-gutter-sm border bg-secondary-container border-primary text-on-secondary-container font-body text-body-sm';
+        banner.textContent = 'Success: All DevKeys settings restored to defaults.';
+      });
+    })();
+  </script>
+
+
+</body></html>
