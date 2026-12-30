@@ -1,6 +1,9 @@
 package com.ahmedsabersaid.devkeys
 
 import android.graphics.Color
+import android.util.Log
+import android.widget.FrameLayout
+import android.widget.TextView
 import android.inputmethodservice.InputMethodService
 import android.os.SystemClock
 import android.view.KeyEvent
@@ -15,10 +18,22 @@ import android.webkit.WebView
 
 class DevKeysImeService : InputMethodService() {
     private var keyboardWebView: WebView? = null
+    private var diagnosticView: TextView? = null
 
     override fun onCreateInputView(): View {
         val web = WebView(this)
         keyboardWebView = web
+        val container = FrameLayout(this)
+        val diagnostic = TextView(this).apply {
+            setTextColor(Color.WHITE)
+            setBackgroundColor(Color.rgb(90, 20, 20))
+            textSize = 13f
+            setPadding(dp(12), dp(12), dp(12), dp(12))
+            visibility = View.GONE
+        }
+        diagnosticView = diagnostic
+        container.addView(web, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        container.addView(diagnostic, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, android.view.Gravity.TOP))
         web.setBackgroundColor(Color.rgb(9, 16, 12))
         web.isVerticalScrollBarEnabled = false
         web.isHorizontalScrollBarEnabled = false
@@ -36,14 +51,30 @@ class DevKeysImeService : InputMethodService() {
             displayZoomControls = false
         }
         web.addJavascriptInterface(ImeBridge(), "DevKeysImeBridge")
-        web.webChromeClient = WebChromeClient()
+        web.webChromeClient = object : WebChromeClient() {
+            override fun onConsoleMessage(message: android.webkit.ConsoleMessage): Boolean {
+                Log.e("DevKeysIME", message.message() + " (" + message.sourceId() + ":" + message.lineNumber() + ")")
+                return true
+            }
+        }
         web.webViewClient = object : WebViewClient() {
+            override fun onReceivedError(view: WebView, request: android.webkit.WebResourceRequest, error: android.webkit.WebResourceError) {
+                super.onReceivedError(view, request, error)
+                if (request.isForMainFrame) showDiagnostic("فشل تحميل واجهة الكيبورد: " + error.description)
+            }
+
             override fun onPageFinished(view: WebView, url: String) {
                 super.onPageFinished(view, url)
                 // Apply the IME host layout after the Stitch document has actually loaded.
                 // This prevents the demo/editor wrapper from consuming the keyboard viewport.
                 view.evaluateJavascript("""
                     (function() {
+                      window.onerror = function(message, source, line, column) {
+                        if (window.DevKeysImeBridge) DevKeysImeBridge.reportError(String(message) + ' — ' + line + ':' + column);
+                      };
+                      window.onunhandledrejection = function(event) {
+                        if (window.DevKeysImeBridge) DevKeysImeBridge.reportError('Promise: ' + String(event.reason));
+                      };
                       document.documentElement.style.cssText += ';width:100%;height:100%;overflow:hidden';
                       document.body.classList.add('ime-mode');
                       var root = document.body.firstElementChild;
@@ -71,6 +102,7 @@ class DevKeysImeService : InputMethodService() {
                         dock.style.setProperty('box-sizing','border-box','important');
                         dock.style.setProperty('padding-bottom','12px','important');
                       }
+                      if (!root || !dock || !code) return 'MISSING root=' + !!root + ' dock=' + !!dock + ' code=' + !!code;
                       if (code) {
                         code.hidden = false;
                         code.style.setProperty('display','flex','important');
@@ -78,8 +110,12 @@ class DevKeysImeService : InputMethodService() {
                         code.style.setProperty('width','100%','important');
                         code.style.setProperty('flex','0 0 auto','important');
                       }
+                      return 'OK dock=' + dock.getBoundingClientRect().height + ' code=' + code.getBoundingClientRect().height + ' viewport=' + window.innerHeight;
                     })();
-                """.trimIndent(), null)
+                """.trimIndent(), { result ->
+                    Log.i("DevKeysIME", "IME DOM check: " + result)
+                    if (result == null || result.contains("MISSING")) showDiagnostic("فحص واجهة الكيبورد: " + result)
+                })
             }
         }
         web.loadUrl("file:///android_asset/stitch/keyboard-ime.html")
@@ -89,7 +125,7 @@ class DevKeysImeService : InputMethodService() {
             ViewGroup.LayoutParams.MATCH_PARENT,
             dp(340)
         )
-        return web
+        return container
     }
 
     override fun onEvaluateFullscreenMode(): Boolean = false
@@ -98,7 +134,22 @@ class DevKeysImeService : InputMethodService() {
         super.onStartInputView(info, restarting)
     }
 
+    private fun showDiagnostic(message: String) {
+        Log.e("DevKeysIME", message)
+        runOnUiThread {
+            diagnosticView?.apply {
+                text = "DevKeys — تشخيص مؤقت\n" + message
+                visibility = View.VISIBLE
+            }
+        }
+    }
+
     private inner class ImeBridge {
+        @JavascriptInterface
+        fun reportError(message: String) {
+            showDiagnostic("JavaScript: " + message)
+        }
+
         @JavascriptInterface
         fun commitText(value: String) {
             currentInputConnection?.commitText(value, 1)
