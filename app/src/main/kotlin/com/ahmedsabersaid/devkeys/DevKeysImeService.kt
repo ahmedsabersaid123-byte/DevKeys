@@ -6,6 +6,8 @@ import android.widget.FrameLayout
 import android.widget.TextView
 import android.inputmethodservice.InputMethodService
 import android.os.SystemClock
+import android.os.Handler
+import android.os.Looper
 import android.view.KeyEvent
 import android.view.View
 import android.view.ViewGroup
@@ -136,7 +138,7 @@ class DevKeysImeService : InputMethodService() {
 
     private fun showDiagnostic(message: String) {
         Log.e("DevKeysIME", message)
-        runOnUiThread {
+        Handler(Looper.getMainLooper()).post {
             diagnosticView?.apply {
                 text = "DevKeys — تشخيص مؤقت\n" + message
                 visibility = View.VISIBLE
