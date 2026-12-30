@@ -32,6 +32,11 @@ class MainActivity : Activity() {
             settings.domStorageEnabled = true
             settings.allowFileAccess = true
             settings.allowContentAccess = false
+            settings.loadWithOverviewMode = true
+            settings.useWideViewPort = true
+            isVerticalScrollBarEnabled = false
+            isHorizontalScrollBarEnabled = false
+            overScrollMode = View.OVER_SCROLL_NEVER
             addJavascriptInterface(NativeBridge(), "DevKeysNative")
             webViewClient = WebViewClient()
             setBackgroundColor(android.graphics.Color.rgb(14, 21, 17))
