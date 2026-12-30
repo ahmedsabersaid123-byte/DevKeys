@@ -1,12 +1,12 @@
 package com.ahmedsabersaid.devkeys
 
 import android.graphics.Color
+import android.inputmethodservice.InputMethodService
 import android.os.SystemClock
 import android.view.KeyEvent
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.InputConnection
-import android.view.inputmethod.InputMethodService
 import android.webkit.JavascriptInterface
 import android.webkit.WebChromeClient
 import android.webkit.WebSettings
