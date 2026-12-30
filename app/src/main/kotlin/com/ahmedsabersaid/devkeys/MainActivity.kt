@@ -44,7 +44,7 @@ class MainActivity : Activity() {
         super.onResume()
         if (::webView.isInitialized) {
             webView.evaluateJavascript(
-                "if (window.refreshDevKeysHome) window.refreshDevKeysHome();",
+                "if (window.refreshDevKeysHome) window.refreshDevKeysHome(); if (window.refreshDevKeysSetup) window.refreshDevKeysSetup();",
                 null
             )
         }
