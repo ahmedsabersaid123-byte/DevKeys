@@ -114,19 +114,29 @@ class DevKeysImeService : InputMethodService() {
                         dock.style.setProperty('box-sizing','border-box','important');
                         dock.style.setProperty('padding-bottom','12px','important');
                       }
-                      if (!root || !dock || !code) return 'MISSING root=' + !!root + ' dock=' + !!dock + ' code=' + !!code;
-                      if (code) {
-                        code.hidden = false;
-                        code.style.setProperty('display','flex','important');
-                        code.style.setProperty('flex-direction','column','important');
-                        code.style.setProperty('width','100%','important');
-                        code.style.setProperty('flex','0 0 auto','important');
-                      }
-                      return 'OK dock=' + dock.getBoundingClientRect().height + ' code=' + code.getBoundingClientRect().height + ' viewport=' + window.innerHeight;
+                      if (!root || !dock || !code) return JSON.stringify({error:'missing element',root:!!root,dock:!!dock,code:!!code});
+                      code.hidden = false;
+                      code.style.setProperty('display','flex','important');
+                      code.style.setProperty('flex-direction','column','important');
+                      code.style.setProperty('width','100%','important');
+                      code.style.setProperty('flex','0 0 auto','important');
+                      var rr=root.getBoundingClientRect(), dr=dock.getBoundingClientRect(), cr=code.getBoundingClientRect();
+                      var cs=getComputedStyle(code), ds=getComputedStyle(dock);
+                      return JSON.stringify({
+                        ready:document.readyState, viewport:{w:innerWidth,h:innerHeight},
+                        root:{w:Math.round(rr.width),h:Math.round(rr.height),display:getComputedStyle(root).display},
+                        dock:{w:Math.round(dr.width),h:Math.round(dr.height),display:ds.display,visibility:ds.visibility,overflow:ds.overflow},
+                        code:{w:Math.round(cr.width),h:Math.round(cr.height),display:cs.display,visibility:cs.visibility,opacity:cs.opacity,hidden:code.hidden},
+                        keys:code.querySelectorAll('.dk-key').length,
+                        letterKeys:code.querySelectorAll('[data-key-char]').length,
+                        numberRows:document.querySelectorAll('#type-number-row .dk-key').length,
+                        codeText:(code.innerText||'').trim().slice(0,100)
+                      });
                     })();
                 """.trimIndent(), { result ->
                     Log.i("DevKeysIME", "IME DOM check: " + result)
-                    if (result == null || result.contains("MISSING")) showDiagnostic("فحص واجهة الكيبورد: " + result)
+                    val broken = result == null || result.contains("missing element") || result.contains("\\"keys\\":0") || result.contains("\\"h\\":0")
+                    if (broken) showDiagnostic("فحص واجهة الكيبورد: " + (result ?: "لا توجد نتيجة"))
                 })
             }
         }
