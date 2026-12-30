@@ -1445,6 +1445,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       function executeEditAction(action) {
+        if (window.DevKeysImeBridge) {
+          window.DevKeysImeBridge.performAction(action);
+          return;
+        }
         const val = editor.value;
         const start = editor.selectionStart;
         const end = editor.selectionEnd;
@@ -1786,6 +1790,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       // --- NAVIGATION & SELECTION ENGINE ---
       function handleNavKey(nav) {
+        if (window.DevKeysImeBridge) {
+          const nativeNav = { left: 'LEFT', right: 'RIGHT', up: 'UP', down: 'DOWN', home: 'HOME', end: 'END', 'page-up': 'PAGEUP', 'page-down': 'PAGEDOWN' };
+          window.DevKeysImeBridge.sendKey(nativeNav[nav] || nav.toUpperCase());
+          return;
+        }
         const val = editor.value;
         const extend = state.shift !== 'off';
         const cur = editor.selectionDirection === 'backward' ? editor.selectionStart : editor.selectionEnd;
