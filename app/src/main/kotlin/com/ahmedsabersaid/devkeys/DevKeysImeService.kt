@@ -34,6 +34,14 @@ class DevKeysImeService : InputMethodService() {
             visibility = View.GONE
         }
         diagnosticView = diagnostic
+        // The IME framework measures the returned root view, not only its WebView child.
+        // Give the root a fixed keyboard height so it cannot collapse to zero in the input window.
+        container.layoutParams = ViewGroup.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            dp(340)
+        )
+        container.minimumHeight = dp(340)
+        container.setBackgroundColor(Color.rgb(9, 16, 12))
         container.addView(web, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
         container.addView(diagnostic, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, android.view.Gravity.TOP))
         web.setBackgroundColor(Color.rgb(9, 16, 12))
@@ -123,9 +131,9 @@ class DevKeysImeService : InputMethodService() {
         web.loadUrl("file:///android_asset/stitch/keyboard-ime.html")
         // Give the complete Stitch keyboard dock a stable IME height.
         // The HTML itself handles the device width and the keyboard's internal layout.
-        web.layoutParams = ViewGroup.LayoutParams(
+        web.layoutParams = FrameLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
-            dp(340)
+            ViewGroup.LayoutParams.MATCH_PARENT
         )
         return container
     }
