@@ -1,0 +1,338 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevKeys — Tools &amp; Data</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4EDEA3',
+        'on-primary': '#003824',
+        'primary-container': '#10B981',
+        'on-primary-container': '#002113',
+        'secondary': '#9ED2B5',
+        'on-secondary': '#013824',
+        'secondary-container': '#21523C',
+        'on-secondary-container': '#C8FDDE',
+        'tertiary': '#FFB3AF',
+        'on-tertiary': '#650911',
+        'tertiary-container': '#A43A3A',
+        'on-tertiary-container': '#FFDAD7',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0E1511',
+        'on-background': '#DDE4DD',
+        'surface': '#0E1511',
+        'surface-dim': '#09100C',
+        'surface-bright': '#343B36',
+        'surface-container-lowest': '#09100C',
+        'surface-container-low': '#161D19',
+        'surface-container': '#1A211D',
+        'surface-container-high': '#242C27',
+        'surface-container-highest': '#2F3632',
+        'on-surface': '#DDE4DD',
+        'on-surface-variant': '#BBCABF',
+        'outline': '#86948A',
+        'outline-variant': '#3C4A42',
+        'inverse-surface': '#DDE4DD',
+        'inverse-on-surface': '#2B322D',
+        'inverse-primary': '#006C49',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'DEFAULT': '6px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-2xs': '2px',
+        'gutter-xs': '4px',
+        'gutter-sm': '6px',
+        'gutter-md': '8px',
+        'gutter-lg': '12px',
+        'gutter-xl': '16px',
+        'section': '24px',
+        'page-margin': '12px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['18px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'key-press': '60ms',
+        'key-release': '120ms',
+        'panel-switch': '180ms',
+      },
+      transitionDelay: {
+        'key-press': '0ms',
+        'key-release': '0ms',
+        'panel-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'key-press': 'ease-out',
+        'key-release': 'cubic-bezier(0.2, 0, 0, 1)',
+        'panel-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-dim text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Shared App Header -->
+    <header class="px-page-margin pt-gutter-md pb-gutter-md border-b border-outline-variant bg-surface-container-low flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between text-on-surface-variant font-mono text-mono-sm font-medium">
+        <span class="tabular-nums">9:41</span>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">signal_cellular_alt</span>
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">wifi</span>
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">battery_full</span>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary-container text-on-primary-container font-mono text-mono-md font-semibold">&gt;_</span>
+          <div class="flex flex-col">
+            <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Tools &amp; Data</h1>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm font-medium text-outline">Emoji · Clips · Layout</span>
+          </div>
+        </div>
+        <a href="keyboard-studio.html" class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high border border-outline-variant font-label text-label-sm font-medium text-primary">Keyboard Studio</a>
+      </div>
+
+      <!-- Segmented Switcher -->
+      <div class="grid grid-cols-3 gap-gutter-xs bg-surface-container-lowest p-gutter-xs rounded-md border border-outline-variant">
+        <button type="button" data-tool-tab="emoji" class="tool-tab py-gutter-xs rounded bg-secondary-container text-on-secondary-container font-label text-label-sm font-medium">Emoji Picker</button>
+        <button type="button" data-tool-tab="clipboard" class="tool-tab py-gutter-xs rounded text-on-surface-variant font-label text-label-sm font-medium">Clipboard</button>
+        <button type="button" data-tool-tab="layout" class="tool-tab py-gutter-xs rounded text-on-surface-variant font-label text-label-sm font-medium">Layout &amp; Keys</button>
+      </div>
+    </header>
+
+    <main class="flex-1 p-page-margin flex flex-col gap-gutter-md">
+      <!-- TAB 1: FULL EMOJI PICKER -->
+      <section id="pane-emoji" class="tool-pane flex flex-col gap-gutter-md">
+        <div class="rounded bg-surface-container border border-outline-variant p-gutter-sm flex items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-sm font-medium text-on-surface-variant">One-Tap Preview:</span>
+          <span id="emoji-insert-preview" class="font-mono text-mono-md text-primary truncate">Tap any emoji below</span>
+        </div>
+
+        <input id="emoji-search" type="search" placeholder="Search emojis (rocket, code, heart)..." class="w-full rounded bg-surface-container-low border border-outline-variant focus:border-primary px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface placeholder:text-outline focus:ring-0">
+
+        <div id="emoji-cats" class="flex items-center gap-gutter-xs overflow-x-auto pb-0.5"></div>
+        <div id="emoji-grid" class="grid grid-cols-6 gap-gutter-xs"></div>
+      </section>
+
+      <!-- TAB 2: CLIPBOARD & SNIPPETS -->
+      <section id="pane-clipboard" hidden class="tool-pane flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <input id="clip-search" type="search" placeholder="Filter clips or snippets..." class="flex-1 rounded bg-surface-container-low border border-outline-variant focus:border-primary px-gutter-md py-gutter-sm font-body text-body-sm text-on-surface placeholder:text-outline focus:ring-0">
+          <button id="btn-clear-clips" type="button" class="px-gutter-sm py-gutter-sm rounded bg-surface-container-high border border-outline-variant font-label text-label-sm font-medium text-on-surface-variant">Clear All</button>
+        </div>
+
+        <div id="clip-empty" hidden class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-xl flex flex-col items-center text-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-headline-lg text-outline" aria-hidden="true">content_paste_off</span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">No matching clipboard items</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Try another keyword or restore sample developer clips.</span>
+          <button id="btn-restore-samples" type="button" class="mt-gutter-xs px-gutter-md py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-sm font-semibold">Restore Clips</button>
+        </div>
+
+        <div id="clip-items" class="flex flex-col gap-gutter-sm"></div>
+      </section>
+
+      <!-- TAB 3: LAYOUT, LANGUAGES & QUICK ACTIONS -->
+      <section id="pane-layout" hidden class="tool-pane flex flex-col gap-gutter-md">
+        <div class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Keyboard Layout &amp; Quick Actions</h2>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button id="btn-layout-height" type="button" class="p-gutter-sm rounded bg-surface-container border border-outline-variant flex flex-col items-start">
+              <span class="font-label text-label-sm font-medium text-outline">Key Height</span>
+              <span id="val-layout-height" class="font-mono text-mono-md text-primary">46px</span>
+            </button>
+            <button id="btn-layout-codekey" type="button" class="p-gutter-sm rounded bg-surface-container border border-outline-variant flex flex-col items-start">
+              <span class="font-label text-label-sm font-medium text-outline">CODE Quick Key</span>
+              <span id="val-layout-codekey" class="font-mono text-mono-md text-primary">=&gt;</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+          <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Languages &amp; Directionality</h2>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="p-gutter-sm rounded bg-secondary-container border border-primary flex items-center justify-between">
+              <span class="font-label text-label-sm font-medium text-on-secondary-container">English (LTR)</span>
+              <span class="font-mono text-mono-sm font-medium text-primary">Active</span>
+            </div>
+            <div class="p-gutter-sm rounded bg-surface-container border border-outline-variant flex items-center justify-between">
+              <span class="font-label text-label-sm font-medium text-on-surface">العربية (RTL)</span>
+              <span class="font-mono text-mono-sm font-medium text-primary">Ready</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Bottom Navigation -->
+    <nav aria-label="Primary Navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-surface-container-lowest border-t border-outline-variant px-gutter-md py-gutter-sm grid grid-cols-4 gap-gutter-xs">
+      <a href="home.html" class="flex flex-col items-center justify-center gap-gutter-2xs py-gutter-xs rounded text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium">Home</span>
+      </a>
+      <a href="customize.html" class="flex flex-col items-center justify-center gap-gutter-2xs py-gutter-xs rounded text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">palette</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium">Customize</span>
+      </a>
+      <a href="tools.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-2xs py-gutter-xs rounded bg-secondary-container text-on-secondary-container">
+        <span class="material-symbols-outlined text-title-md text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">widgets</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium">Tools</span>
+      </a>
+      <a href="settings.html" class="flex flex-col items-center justify-center gap-gutter-2xs py-gutter-xs rounded text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm font-medium">Settings</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const EMOJIS = {
+        Recent: ['🚀', '💻', '✅', '🔥', '⚡', '🎯'],
+        Smileys: ['😀', '😄', '😅', '😎', '🤔', '🥳'],
+        Objects: ['💻', '⌨️', '🔧', '🔒', '📦', '🧪'],
+        Symbols: ['✅', '❌', '⚡', '🔥', '💡', '🚀'],
+        Flags: ['🇺🇸', '🇸🇦', '🇪🇬', '🇦🇪', '🇬🇧', '🇩🇪']
+      };
+      let activeCat = 'Recent';
+      let recent = [...EMOJIS.Recent];
+
+      function renderEmojiCats() {
+        document.getElementById('emoji-cats').innerHTML = Object.keys(EMOJIS).map(c => {
+          const active = c === activeCat;
+          return `<button type="button" data-ecat="${c}" class="shrink-0 px-gutter-sm py-gutter-2xs rounded-xs font-label text-label-sm font-medium ${active ? 'bg-secondary-container border border-primary text-on-secondary-container' : 'bg-surface-container border border-outline-variant text-on-surface-variant'}">${c}</button>`;
+        }).join('');
+      }
+
+      function renderEmojis() {
+        const q = document.getElementById('emoji-search').value.trim();
+        const list = q ? Object.values(EMOJIS).flat() : (activeCat === 'Recent' ? recent : EMOJIS[activeCat]);
+        document.getElementById('emoji-grid').innerHTML = list.slice(0, 24).map(e => `
+          <button type="button" data-emo="${e}" class="h-11 rounded bg-surface-container-high border border-outline-variant text-headline-sm flex items-center justify-center hover:border-primary">${e}</button>
+        `).join('');
+      }
+
+      document.getElementById('emoji-cats').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-ecat]');
+        if (!b) return;
+        activeCat = b.dataset.ecat;
+        renderEmojiCats();
+        renderEmojis();
+      });
+
+      document.getElementById('emoji-grid').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-emo]');
+        if (!b) return;
+        const emo = b.dataset.emo;
+        recent = [emo, ...recent.filter(x => x !== emo)].slice(0, 6);
+        document.getElementById('emoji-insert-preview').textContent = `Inserted: ${emo}`;
+      });
+
+      document.getElementById('emoji-search').addEventListener('input', renderEmojis);
+
+      // Clipboard & Snippets
+      const DEFAULT_CLIPS = [
+        { id: '1', title: 'Express JWT Middleware', code: 'export const verifyJwt = (req, res, next) => next();', pinned: true },
+        { id: '2', title: 'PostgreSQL Upsert', code: 'INSERT INTO sessions ... ON CONFLICT DO UPDATE;', pinned: false },
+        { id: '3', title: 'Git Conventional Commit', code: 'git commit -m "feat(app): add companion shell"', pinned: true }
+      ];
+      let clips = [...DEFAULT_CLIPS];
+
+      function renderClips() {
+        const q = document.getElementById('clip-search').value.trim().toLowerCase();
+        const filtered = clips.filter(c => !q || c.title.toLowerCase().includes(q) || c.code.toLowerCase().includes(q));
+        document.getElementById('clip-empty').hidden = filtered.length > 0;
+        document.getElementById('clip-items').innerHTML = filtered.map(c => `
+          <article class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-lg text-on-surface">${c.title}</span>
+              <span class="font-mono text-mono-sm font-medium text-primary">${c.pinned ? 'Pinned' : 'Local'}</span>
+            </div>
+            <p class="font-mono text-mono-sm text-on-surface-variant truncate">${c.code}</p>
+          </article>
+        `).join('');
+      }
+
+      document.getElementById('clip-search').addEventListener('input', renderClips);
+      document.getElementById('btn-clear-clips').addEventListener('click', () => { clips = []; renderClips(); });
+      document.getElementById('btn-restore-samples').addEventListener('click', () => { clips = [...DEFAULT_CLIPS]; renderClips(); });
+
+      // Layout controls
+      const heights = ['42px', '46px', '50px'];
+      const shortcuts = ['=>', '!==', '?.', '??'];
+      let hIdx = 1, sIdx = 0;
+      document.getElementById('btn-layout-height').addEventListener('click', () => {
+        hIdx = (hIdx + 1) % heights.length;
+        document.getElementById('val-layout-height').textContent = heights[hIdx];
+      });
+      document.getElementById('btn-layout-codekey').addEventListener('click', () => {
+        sIdx = (sIdx + 1) % shortcuts.length;
+        document.getElementById('val-layout-codekey').textContent = shortcuts[sIdx];
+      });
+
+      // Tabs
+      document.querySelectorAll('.tool-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          const t = tab.dataset.toolTab;
+          document.querySelectorAll('.tool-tab').forEach(b => {
+            const active = b.dataset.toolTab === t;
+            b.className = active
+              ? 'tool-tab py-gutter-xs rounded bg-secondary-container text-on-secondary-container font-label text-label-sm font-medium'
+              : 'tool-tab py-gutter-xs rounded text-on-surface-variant font-label text-label-sm font-medium';
+          });
+          document.querySelectorAll('.tool-pane').forEach(p => { p.hidden = p.id !== `pane-${t}`; });
+        });
+      });
+
+      renderEmojiCats();
+      renderEmojis();
+      renderClips();
+    })();
+  </script>
+
+
+</body></html>
