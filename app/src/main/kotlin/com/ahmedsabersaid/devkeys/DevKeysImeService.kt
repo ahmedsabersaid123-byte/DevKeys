@@ -130,12 +130,24 @@ class DevKeysImeService : InputMethodService() {
                         keys:code.querySelectorAll('.dk-key').length,
                         letterKeys:code.querySelectorAll('[data-key-char]').length,
                         numberRows:document.querySelectorAll('#type-number-row .dk-key').length,
+                        visibleKeys:Array.from(code.querySelectorAll('.dk-key')).filter(function(k) {
+                          var r=k.getBoundingClientRect(), s=getComputedStyle(k);
+                          return r.width>0 && r.height>0 && s.display!=='none' && s.visibility!=='hidden' && Number(s.opacity)>0;
+                        }).length,
                         codeText:(code.innerText||'').trim().slice(0,100)
-                      });
+                      };
+                    } catch (e) {
+                      return {error:String(e),stack:(e&&e.stack?String(e.stack):'').slice(0,500)};
+                    }
                     })();
                 """.trimIndent(), { result ->
                     Log.i("DevKeysIME", "IME DOM check: " + result)
-                    val broken = result == null || result.contains("missing element") || result.contains("\\"keys\\":0") || result.contains("\\"h\\":0")
+                    val broken = result == null ||
+                        result.contains("\\"error\\"") ||
+                        result.contains("\\"missing element\\"") ||
+                        result.contains("\\"keys\\":0") ||
+                        result.contains("\\"visibleKeys\\":0") ||
+                        result.contains("\\"h\\":0")
                     if (broken) showDiagnostic("فحص واجهة الكيبورد: " + (result ?: "لا توجد نتيجة"))
                 })
             }
