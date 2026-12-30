@@ -45,6 +45,8 @@ class DevKeysImeService : InputMethodService() {
         container.addView(web, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
         container.addView(diagnostic, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, android.view.Gravity.TOP))
         web.setBackgroundColor(Color.rgb(9, 16, 12))
+        // Avoid vendor WebView GPU-surface composition failures inside the IME window.
+        web.setLayerType(View.LAYER_TYPE_SOFTWARE, null)
         web.isVerticalScrollBarEnabled = false
         web.isHorizontalScrollBarEnabled = false
         web.overScrollMode = View.OVER_SCROLL_NEVER
