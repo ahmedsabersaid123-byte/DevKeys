@@ -223,6 +223,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       function render() {
+        if (window.DevKeysNative) {
+          appState.imeEnabled = window.DevKeysNative.imeEnabled();
+          appState.imeSelected = window.DevKeysNative.imeSelected();
+        }
         const iconWrap = document.getElementById('setup-status-icon-wrap');
         const icon = document.getElementById('setup-status-icon');
         const title = document.getElementById('setup-status-title');
@@ -285,19 +289,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       document.getElementById('btn-step1-enable').addEventListener('click', () => {
-        appState.imeEnabled = !appState.imeEnabled;
-        if (!appState.imeEnabled) appState.imeSelected = false;
-        save();
-        render();
+        if (window.DevKeysNative) window.DevKeysNative.openInputSettings();
+        else { appState.imeEnabled = !appState.imeEnabled; save(); render(); }
       });
 
       document.getElementById('btn-step2-select').addEventListener('click', () => {
-        if (!appState.imeEnabled) return;
-        appState.imeSelected = !appState.imeSelected;
-        save();
-        render();
+        if (window.DevKeysNative) {
+          if (window.DevKeysNative.imeEnabled()) window.DevKeysNative.showKeyboardPicker();
+        } else if (appState.imeEnabled) {
+          appState.imeSelected = !appState.imeSelected;
+          save();
+          render();
+        }
       });
 
+      window.refreshDevKeysSetup = render;
       render();
     })();
   </script>
