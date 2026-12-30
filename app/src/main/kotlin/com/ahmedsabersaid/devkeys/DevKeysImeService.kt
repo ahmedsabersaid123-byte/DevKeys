@@ -22,6 +22,8 @@ class DevKeysImeService : InputMethodService() {
         web.isVerticalScrollBarEnabled = false
         web.isHorizontalScrollBarEnabled = false
         web.overScrollMode = View.OVER_SCROLL_NEVER
+        web.isFocusable = true
+        web.isFocusableInTouchMode = true
         web.settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true
@@ -35,14 +37,16 @@ class DevKeysImeService : InputMethodService() {
         web.addJavascriptInterface(ImeBridge(), "DevKeysImeBridge")
         web.webChromeClient = WebChromeClient()
         web.loadUrl("file:///android_asset/stitch/keyboard-ime.html")
-        val targetHeight = (resources.displayMetrics.heightPixels * 0.36f).toInt()
-            .coerceIn(dp(250), dp(390))
+        // Give the complete Stitch keyboard dock a stable IME height.
+        // The HTML itself handles the device width and the keyboard's internal layout.
         web.layoutParams = ViewGroup.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
-            targetHeight
+            dp(340)
         )
         return web
     }
+
+    override fun onEvaluateFullscreenMode(): Boolean = false
 
     override fun onStartInputView(info: android.view.inputmethod.EditorInfo?, restarting: Boolean) {
         super.onStartInputView(info, restarting)
