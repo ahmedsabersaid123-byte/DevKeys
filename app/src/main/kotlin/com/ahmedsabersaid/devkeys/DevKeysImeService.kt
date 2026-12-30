@@ -38,9 +38,9 @@ class DevKeysImeService : InputMethodService() {
         // Give the root a fixed keyboard height so it cannot collapse to zero in the input window.
         container.layoutParams = ViewGroup.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
-            dp(340)
+            dp(380)
         )
-        container.minimumHeight = dp(340)
+        container.minimumHeight = dp(380)
         container.setBackgroundColor(Color.rgb(9, 16, 12))
         container.addView(web, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
         container.addView(diagnostic, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, android.view.Gravity.TOP))
@@ -139,10 +139,12 @@ class DevKeysImeService : InputMethodService() {
                       dock.style.setProperty('height', '100%', 'important');
                       dock.style.setProperty('min-height', '0', 'important');
                       dock.style.setProperty('max-height', '100%', 'important');
-                      dock.style.setProperty('overflow-y', 'auto', 'important');
+                      dock.style.setProperty('overflow-y', 'hidden', 'important');
                       dock.style.setProperty('overflow-x', 'hidden', 'important');
                       dock.style.setProperty('box-sizing', 'border-box', 'important');
-                      dock.style.setProperty('padding-bottom', '12px', 'important');
+                      dock.style.setProperty('padding-bottom', '44px', 'important');
+                      dock.style.setProperty('overscroll-behavior', 'none', 'important');
+                      dock.style.setProperty('touch-action', 'pan-x', 'important');
 
                       var nav = dock.querySelector('nav');
                       var modifiers = dock.querySelector('[aria-label="Persistent modifier bar"]');
@@ -178,10 +180,7 @@ class DevKeysImeService : InputMethodService() {
                             ', display=' + cs.display + ', visibility=' + cs.visibility +
                             ', children=' + code.children.length;
                           console.info(message);
-                          if (r.width < 1 || r.height < 1 || d.width < 1 || d.height < 1 ||
-                              p.width < 1 || p.height < 1 || cs.display === 'none' || cs.visibility === 'hidden') {
-                            if (window.DevKeysImeBridge) DevKeysImeBridge.reportError(message);
-                          }
+                          // Geometry is logged for development only. Do not cover the keyboard with a diagnostic banner.
                         });
                       });
                       return 'IME layout setup applied';
