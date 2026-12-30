@@ -1,5 +1,6 @@
 package com.ahmedsabersaid.devkeys
 
+import android.graphics.Color
 import android.util.Log
 import android.widget.FrameLayout
 import android.inputmethodservice.InputMethodService
