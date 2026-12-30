@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevKeys — Font Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4EDEA3',
+        'on-primary': '#003824',
+        'primary-container': '#10B981',
+        'on-primary-container': '#002113',
+        'secondary': '#9ED2B5',
+        'on-secondary': '#013824',
+        'secondary-container': '#21523C',
+        'on-secondary-container': '#C8FDDE',
+        'tertiary': '#FFB3AF',
+        'on-tertiary': '#650911',
+        'tertiary-container': '#A43A3A',
+        'on-tertiary-container': '#FFDAD7',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0E1511',
+        'on-background': '#DDE4DD',
+        'surface': '#0E1511',
+        'surface-dim': '#09100C',
+        'surface-bright': '#343B36',
+        'surface-container-lowest': '#09100C',
+        'surface-container-low': '#161D19',
+        'surface-container': '#1A211D',
+        'surface-container-high': '#242C27',
+        'surface-container-highest': '#2F3632',
+        'on-surface': '#DDE4DD',
+        'on-surface-variant': '#BBCABF',
+        'outline': '#86948A',
+        'outline-variant': '#3C4A42',
+        'inverse-surface': '#DDE4DD',
+        'inverse-on-surface': '#2B322D',
+        'inverse-primary': '#006C49',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'DEFAULT': '6px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-2xs': '2px',
+        'gutter-xs': '4px',
+        'gutter-sm': '6px',
+        'gutter-md': '8px',
+        'gutter-lg': '12px',
+        'gutter-xl': '16px',
+        'section': '24px',
+        'page-margin': '12px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['18px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'key-press': '60ms',
+        'key-release': '120ms',
+        'panel-switch': '180ms',
+      },
+      transitionDelay: {
+        'key-press': '0ms',
+        'key-release': '0ms',
+        'panel-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'key-press': 'ease-out',
+        'key-release': 'cubic-bezier(0.2, 0, 0, 1)',
+        'panel-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Fira+Code:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-dim text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Contextual Header -->
+    <header class="px-page-margin pt-gutter-md pb-gutter-md border-b border-outline-variant bg-surface-container-low flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between text-on-surface-variant font-mono text-mono-sm font-medium">
+        <span class="tabular-nums">9:41</span>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">signal_cellular_alt</span>
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">wifi</span>
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">battery_full</span>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <a href="customize.html" aria-label="Back to Customize" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container-high border border-outline-variant text-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          </a>
+          <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Font Studio</h1>
+        </div>
+        <button id="btn-font-reset" type="button" class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high border border-outline-variant font-label text-label-sm font-medium text-on-surface-variant">Reset</button>
+      </div>
+    </header>
+
+    <main class="flex-1 p-page-margin flex flex-col gap-gutter-lg pb-section">
+      <!-- Live Keyboard & Symbol Clarity Preview -->
+      <section class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span id="font-active-label" class="font-label text-label-sm font-medium text-primary">Spline Sans Mono · 15px · 500</span>
+        </div>
+
+        <!-- Symbol Readability Preview -->
+        <div class="rounded bg-surface-container-lowest border border-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm font-medium text-outline">Programming Symbol Readability</span>
+          <p id="symbol-preview" class="text-on-surface tracking-wide">{ [ ( ) ] } =&gt; !== ?? ; : ` &#34; &#39;</p>
+          <p id="ambiguous-preview" class="text-primary tracking-wider">0 O o · 1 l I | · ` &#39; &#34;</p>
+        </div>
+
+        <!-- Live Keyboard Row Preview -->
+        <div class="grid grid-cols-6 gap-gutter-xs">
+          <span class="font-key h-11 rounded bg-surface-container-high border border-outline-variant flex items-center justify-center">q</span>
+          <span class="font-key h-11 rounded bg-surface-container-high border border-outline-variant flex items-center justify-center">w</span>
+          <span class="font-key h-11 rounded bg-surface-container-high border border-outline-variant flex items-center justify-center">{ }</span>
+          <span class="font-key h-11 rounded bg-surface-container-high border border-outline-variant flex items-center justify-center">=&gt;</span>
+          <span class="font-key h-11 rounded bg-surface-container-high border border-outline-variant flex items-center justify-center">;</span>
+          <span class="font-key h-11 rounded bg-primary-container text-on-primary-container flex items-center justify-center">↵</span>
+        </div>
+      </section>
+
+      <!-- Font Family Selection -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Font Family</h2>
+        <div id="font-list" class="grid grid-cols-2 gap-gutter-sm"></div>
+      </section>
+
+      <!-- Size & Weight Controls -->
+      <section class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-lg text-on-surface">Font Size</span>
+            <span id="font-size-readout" class="font-mono text-mono-sm font-medium text-primary tabular-nums">15px</span>
+          </div>
+          <input id="font-size-range" type="range" min="12" max="19" value="15" class="w-full h-1.5 accent-primary cursor-pointer">
+        </label>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-on-surface">Font Weight</span>
+          <div class="grid grid-cols-4 gap-gutter-xs">
+            <button type="button" data-weight="400" class="weight-btn py-gutter-xs rounded bg-surface-container border border-outline-variant font-mono text-mono-sm font-medium text-on-surface-variant">400</button>
+            <button type="button" data-weight="500" class="weight-btn py-gutter-xs rounded bg-secondary-container border border-primary font-mono text-mono-sm font-medium text-on-secondary-container">500</button>
+            <button type="button" data-weight="600" class="weight-btn py-gutter-xs rounded bg-surface-container border border-outline-variant font-mono text-mono-sm font-medium text-on-surface-variant">600</button>
+            <button type="button" data-weight="700" class="weight-btn py-gutter-xs rounded bg-surface-container border border-outline-variant font-mono text-mono-sm font-medium text-on-surface-variant">700</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="font-toast" hidden class="rounded bg-secondary-container border border-primary px-gutter-md py-gutter-sm font-label text-label-sm font-medium text-on-secondary-container">
+        Font settings saved.
+      </div>
+      <button id="btn-apply-font" type="button" class="w-full py-gutter-md rounded bg-primary-container text-on-primary-container font-label text-label-lg font-semibold hover:bg-primary">Apply Font Settings</button>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const FONTS = [
+        { id: 'spline', name: 'Spline Sans Mono', css: '"Spline Sans Mono", monospace' },
+        { id: 'jetbrains', name: 'JetBrains Mono', css: '"JetBrains Mono", monospace' },
+        { id: 'fira', name: 'Fira Code', css: '"Fira Code", monospace' },
+        { id: 'inter', name: 'Inter UI', css: '"Inter", sans-serif' }
+      ];
+      let state = { family: FONTS[0], size: 15, weight: '500' };
+
+      function apply() {
+        const sym = document.getElementById('symbol-preview');
+        const amb = document.getElementById('ambiguous-preview');
+        [sym, amb, ...document.querySelectorAll('.font-key')].forEach(el => {
+          el.style.fontFamily = state.family.css;
+          el.style.fontSize = `${state.size}px`;
+          el.style.fontWeight = state.weight;
+        });
+        document.getElementById('font-active-label').textContent = `${state.family.name} · ${state.size}px · ${state.weight}`;
+        document.getElementById('font-size-readout').textContent = `${state.size}px`;
+      }
+
+      function renderFonts() {
+        document.getElementById('font-list').innerHTML = FONTS.map(f => {
+          const active = f.id === state.family.id;
+          return `
+            <button type="button" data-fid="${f.id}" class="p-gutter-md rounded border text-left flex flex-col gap-gutter-2xs ${active ? 'bg-secondary-container border-primary text-on-secondary-container' : 'bg-surface-container-high border-outline-variant text-on-surface'}">
+              <span class="font-label text-label-sm font-medium">${f.name}</span>
+              <span class="text-mono-sm text-primary" style="font-family:${f.css}">{ a =&gt; b }</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('font-list').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-fid]');
+        if (!btn) return;
+        const found = FONTS.find(f => f.id === btn.dataset.fid);
+        if (found) {
+          state.family = found;
+          renderFonts();
+          apply();
+        }
+      });
+
+      document.getElementById('font-size-range').addEventListener('input', (e) => {
+        state.size = Number(e.target.value);
+        apply();
+      });
+
+      document.querySelectorAll('.weight-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          state.weight = b.dataset.weight;
+          document.querySelectorAll('.weight-btn').forEach(o => {
+            const active = o.dataset.weight === state.weight;
+            o.className = active
+              ? 'weight-btn py-gutter-xs rounded bg-secondary-container border border-primary font-mono text-mono-sm font-medium text-on-secondary-container'
+              : 'weight-btn py-gutter-xs rounded bg-surface-container border border-outline-variant font-mono text-mono-sm font-medium text-on-surface-variant';
+          });
+          apply();
+        });
+      });
+
+      document.getElementById('btn-apply-font').addEventListener('click', () => {
+        try {
+          const saved = JSON.parse(localStorage.getItem('devkeys_app_state_v1') || '{}');
+          localStorage.setItem('devkeys_app_state_v1', JSON.stringify({ ...saved, fontLabel: `${state.family.name.split(' ')[0]} ${state.size}px` }));
+        } catch (_) {}
+        const toast = document.getElementById('font-toast');
+        toast.hidden = false;
+        setTimeout(() => { toast.hidden = true; }, 2200);
+      });
+
+      document.getElementById('btn-font-reset').addEventListener('click', () => {
+        state = { family: FONTS[0], size: 15, weight: '500' };
+        document.getElementById('font-size-range').value = 15;
+        renderFonts();
+        apply();
+      });
+
+      renderFonts();
+      apply();
+    })();
+  </script>
+
+
+</body></html>
