@@ -287,7 +287,7 @@
           <div id="line-numbers" aria-hidden="true" class="py-gutter-md px-gutter-sm bg-surface-container text-outline font-mono text-mono-sm text-right select-none tabular-nums border-r border-outline-variant leading-relaxed">
             1<br>2<br>3<br>4
           </div>
-          <textarea id="live-editor" aria-label="Live code and text editor" spellcheck="false" class="flex-1 w-full bg-transparent border-0 p-gutter-md font-mono text-mono-md text-on-surface leading-relaxed resize-none focus:ring-0 dk-scroll">async function fetchUser(id: string) {
+          <textarea id="live-editor" aria-label="Live code and text editor" spellcheck="false" inputmode="none" class="flex-1 w-full bg-transparent border-0 p-gutter-md font-mono text-mono-md text-on-surface leading-relaxed resize-none focus:ring-0 dk-scroll">async function fetchUser(id: string) {
   const res = await api.get(`/users/${id}`);
   return res.data;
 }</textarea>
