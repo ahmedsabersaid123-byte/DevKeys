@@ -123,7 +123,7 @@ class DevKeysImeService : InputMethodService() {
                       code.style.setProperty('flex','0 0 auto','important');
                       var rr=root.getBoundingClientRect(), dr=dock.getBoundingClientRect(), cr=code.getBoundingClientRect();
                       var cs=getComputedStyle(code), ds=getComputedStyle(dock);
-                      return JSON.stringify({
+                      return {
                         ready:document.readyState, viewport:{w:innerWidth,h:innerHeight},
                         root:{w:Math.round(rr.width),h:Math.round(rr.height),display:getComputedStyle(root).display},
                         dock:{w:Math.round(dr.width),h:Math.round(dr.height),display:ds.display,visibility:ds.visibility,overflow:ds.overflow},
@@ -144,11 +144,11 @@ class DevKeysImeService : InputMethodService() {
                 """.trimIndent(), { result ->
                     Log.i("DevKeysIME", "IME DOM check: " + result)
                     val broken = result == null ||
-                        result.contains("\\"error\\"") ||
-                        result.contains("\\"missing element\\"") ||
-                        result.contains("\\"keys\\":0") ||
-                        result.contains("\\"visibleKeys\\":0") ||
-                        result.contains("\\"h\\":0")
+                        result.contains("\"error\"") ||
+                        result.contains("\"missing element\"") ||
+                        result.contains("\"keys\":0") ||
+                        result.contains("\"visibleKeys\":0") ||
+                        result.contains("\"h\":0")
                     if (broken) showDiagnostic("فحص واجهة الكيبورد: " + (result ?: "لا توجد نتيجة"))
                 })
             }
