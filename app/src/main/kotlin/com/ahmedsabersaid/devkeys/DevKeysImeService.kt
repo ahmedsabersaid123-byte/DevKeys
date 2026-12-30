@@ -38,7 +38,7 @@ class DevKeysImeService : InputMethodService() {
         // Give the root a fixed keyboard height so it cannot collapse to zero in the input window.
         container.layoutParams = ViewGroup.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
-            dp(380)
+            dp(340)
         )
         container.minimumHeight = dp(380)
         container.setBackgroundColor(Color.rgb(9, 16, 12))
@@ -139,12 +139,10 @@ class DevKeysImeService : InputMethodService() {
                       dock.style.setProperty('height', '100%', 'important');
                       dock.style.setProperty('min-height', '0', 'important');
                       dock.style.setProperty('max-height', '100%', 'important');
-                      dock.style.setProperty('overflow-y', 'hidden', 'important');
+                      dock.style.setProperty('overflow-y', 'auto', 'important');
                       dock.style.setProperty('overflow-x', 'hidden', 'important');
                       dock.style.setProperty('box-sizing', 'border-box', 'important');
                       dock.style.setProperty('padding-bottom', '44px', 'important');
-                      dock.style.setProperty('overscroll-behavior', 'none', 'important');
-                      dock.style.setProperty('touch-action', 'pan-x', 'important');
 
                       var nav = dock.querySelector('nav');
                       var modifiers = dock.querySelector('[aria-label="Persistent modifier bar"]');
