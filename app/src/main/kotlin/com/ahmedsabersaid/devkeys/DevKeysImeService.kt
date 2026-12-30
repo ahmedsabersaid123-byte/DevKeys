@@ -143,6 +143,17 @@ class DevKeysImeService : InputMethodService() {
                       dock.style.setProperty('overflow-x', 'hidden', 'important');
                       dock.style.setProperty('box-sizing', 'border-box', 'important');
                       dock.style.setProperty('padding-bottom', '44px', 'important');
+                      dock.style.setProperty('overscroll-behavior', 'none', 'important');
+                      dock.style.setProperty('touch-action', 'pan-x', 'important');
+                      var touchStartY = 0;
+                      dock.addEventListener('touchstart', function(e) {
+                        if (e.touches && e.touches.length) touchStartY = e.touches[0].clientY;
+                      }, {passive:true});
+                      dock.addEventListener('touchmove', function(e) {
+                        if (!e.touches || !e.touches.length) return;
+                        if (Math.abs(e.touches[0].clientY - touchStartY) > 4 && e.cancelable) e.preventDefault();
+                      }, {passive:false});
+                      dock.scrollTop = 0;
 
                       var nav = dock.querySelector('nav');
                       var modifiers = dock.querySelector('[aria-label="Persistent modifier bar"]');
