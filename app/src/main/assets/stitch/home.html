@@ -318,6 +318,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       function renderHome() {
+        if (window.DevKeysNative) {
+          appState.imeEnabled = window.DevKeysNative.imeEnabled();
+          appState.imeSelected = window.DevKeysNative.imeSelected();
+        }
         const iconWrap = document.getElementById('status-icon-wrap');
         const icon = document.getElementById('status-icon');
         const title = document.getElementById('status-title');
@@ -361,6 +365,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             : 'home-mode-btn px-gutter-sm py-gutter-2xs rounded-xs bg-surface-container-high border border-outline-variant font-mono text-mono-sm font-medium text-on-surface-variant';
         });
       }
+
+      window.refreshDevKeysHome = renderHome;
+      const setupLink = document.getElementById('setup-cta-label')?.closest('a');
+      setupLink?.addEventListener('click', (event) => {
+        if (!window.DevKeysNative) return;
+        event.preventDefault();
+        if (window.DevKeysNative.imeEnabled()) window.DevKeysNative.showKeyboardPicker();
+        else window.DevKeysNative.openInputSettings();
+      });
 
       document.getElementById('btn-home-lang').addEventListener('click', () => {
         appState.lang = appState.lang === 'EN' ? 'AR' : 'EN';
