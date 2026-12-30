@@ -1,0 +1,292 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevKeys — Voice Typing Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4EDEA3',
+        'on-primary': '#003824',
+        'primary-container': '#10B981',
+        'on-primary-container': '#002113',
+        'secondary': '#9ED2B5',
+        'on-secondary': '#013824',
+        'secondary-container': '#21523C',
+        'on-secondary-container': '#C8FDDE',
+        'tertiary': '#FFB3AF',
+        'on-tertiary': '#650911',
+        'tertiary-container': '#A43A3A',
+        'on-tertiary-container': '#FFDAD7',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#0E1511',
+        'on-background': '#DDE4DD',
+        'surface': '#0E1511',
+        'surface-dim': '#09100C',
+        'surface-bright': '#343B36',
+        'surface-container-lowest': '#09100C',
+        'surface-container-low': '#161D19',
+        'surface-container': '#1A211D',
+        'surface-container-high': '#242C27',
+        'surface-container-highest': '#2F3632',
+        'on-surface': '#DDE4DD',
+        'on-surface-variant': '#BBCABF',
+        'outline': '#86948A',
+        'outline-variant': '#3C4A42',
+        'inverse-surface': '#DDE4DD',
+        'inverse-on-surface': '#2B322D',
+        'inverse-primary': '#006C49',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'DEFAULT': '6px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-2xs': '2px',
+        'gutter-xs': '4px',
+        'gutter-sm': '6px',
+        'gutter-md': '8px',
+        'gutter-lg': '12px',
+        'gutter-xl': '16px',
+        'section': '24px',
+        'page-margin': '12px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['18px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'key-press': '60ms',
+        'key-release': '120ms',
+        'panel-switch': '180ms',
+      },
+      transitionDelay: {
+        'key-press': '0ms',
+        'key-release': '0ms',
+        'panel-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'key-press': 'ease-out',
+        'key-release': 'cubic-bezier(0.2, 0, 0, 1)',
+        'panel-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes wavePulse { 0%, 100% { transform: scaleY(0.4); opacity: 0.55; } 50% { transform: scaleY(1); opacity: 1; } }
+    .wave-active span { animation: wavePulse 0.7s ease-in-out infinite; }
+    .wave-active span:nth-child(2) { animation-delay: 0.12s; }
+    .wave-active span:nth-child(3) { animation-delay: 0.24s; }
+    .wave-active span:nth-child(4) { animation-delay: 0.1s; }
+  </style>
+</head>
+<body class="bg-surface-dim text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Contextual Header -->
+    <header class="px-page-margin pt-gutter-md pb-gutter-md border-b border-outline-variant bg-surface-container-low flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between text-on-surface-variant font-mono text-mono-sm font-medium">
+        <span class="tabular-nums">9:41</span>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">signal_cellular_alt</span>
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">wifi</span>
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">battery_full</span>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <a href="customize.html" aria-label="Back to Customize" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container-high border border-outline-variant text-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          </a>
+          <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Voice Typing Studio</h1>
+        </div>
+        <span id="voice-badge" class="px-gutter-sm py-gutter-2xs rounded-full bg-secondary-container border border-primary font-mono text-mono-sm font-medium text-primary">Offline Ready</span>
+      </div>
+    </header>
+
+    <main class="flex-1 p-page-margin flex flex-col gap-gutter-lg pb-section">
+      <!-- Language & Offline Availability -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Recognition Language</h2>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" data-vlang="EN" class="vlang-btn p-gutter-md rounded-md border bg-secondary-container border-primary text-on-secondary-container flex items-center justify-between">
+            <span class="font-label text-label-sm font-medium">English (US)</span>
+            <span class="font-mono text-mono-sm font-medium text-primary">Offline</span>
+          </button>
+          <button type="button" data-vlang="AR" class="vlang-btn p-gutter-md rounded-md border bg-surface-container-high border-outline-variant text-on-surface-variant flex items-center justify-between">
+            <span class="font-label text-label-sm font-medium">العربية (AR)</span>
+            <span class="font-mono text-mono-sm font-medium text-outline">No Pack</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Microphone Interface -->
+      <section class="rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <button id="btn-mic-toggle" type="button" aria-pressed="false" aria-label="Start or stop recording" class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+            <span id="mic-icon" class="material-symbols-outlined text-headline-sm" aria-hidden="true">mic</span>
+          </button>
+          <div class="flex flex-col gap-gutter-2xs min-w-0">
+            <span id="mic-title" class="font-label text-label-lg text-on-surface">Tap mic to test dictation</span>
+            <span id="mic-sub" class="font-mono text-mono-sm font-medium text-outline truncate">On-device EN model loaded</span>
+          </div>
+        </div>
+        <div id="mic-wave" class="flex items-center gap-1 h-7 shrink-0" aria-hidden="true">
+          <span class="w-1 h-5 rounded-full bg-primary"></span>
+          <span class="w-1 h-7 rounded-full bg-primary"></span>
+          <span class="w-1 h-4 rounded-full bg-primary"></span>
+          <span class="w-1 h-6 rounded-full bg-primary"></span>
+        </div>
+      </section>
+
+      <!-- Editable Transcription Preview -->
+      <section class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between">
+          <label for="voice-preview-input" class="font-label text-label-lg text-on-surface">Transcription Preview</label>
+          <button id="btn-voice-clear" type="button" class="font-label text-label-sm font-medium text-outline hover:text-on-surface">Clear</button>
+        </div>
+        <textarea id="voice-preview-input" rows="4" placeholder="Live offline transcription appears here. You can edit text before inserting..." class="w-full rounded-md bg-surface-container-low border border-outline-variant focus:border-primary p-gutter-md font-mono text-mono-sm text-on-surface placeholder:text-outline resize-none focus:ring-0"></textarea>
+      </section>
+
+      <!-- Privacy Explanation -->
+      <section class="rounded-md bg-surface-container-low border border-outline-variant p-gutter-lg flex items-start gap-gutter-md">
+        <span class="material-symbols-outlined text-title-md text-primary shrink-0" aria-hidden="true">shield</span>
+        <div class="flex flex-col gap-gutter-2xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">On-Device Voice Privacy</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Voice audio is processed locally using Android&#39;s offline speech recognizer. DevKeys never uploads audio clips or transcripts to external servers.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      let lang = 'EN';
+      let recording = false;
+      let recognition = null;
+
+      function sync() {
+        const isEn = lang === 'EN';
+        const badge = document.getElementById('voice-badge');
+        const btn = document.getElementById('btn-mic-toggle');
+        const icon = document.getElementById('mic-icon');
+        const title = document.getElementById('mic-title');
+        const sub = document.getElementById('mic-sub');
+        const wave = document.getElementById('mic-wave');
+
+        document.querySelectorAll('.vlang-btn').forEach(b => {
+          const active = b.dataset.vlang === lang;
+          b.className = active
+            ? 'vlang-btn p-gutter-md rounded-md border bg-secondary-container border-primary text-on-secondary-container flex items-center justify-between'
+            : 'vlang-btn p-gutter-md rounded-md border bg-surface-container-high border-outline-variant text-on-surface-variant flex items-center justify-between';
+        });
+
+        if (!isEn) {
+          recording = false;
+          badge.textContent = 'Offline Unavailable';
+          badge.className = 'px-gutter-sm py-gutter-2xs rounded-full bg-surface-container border border-outline-variant font-mono text-mono-sm font-medium text-outline';
+          btn.disabled = true;
+          btn.className = 'w-12 h-12 rounded-full bg-surface-container text-outline border border-outline-variant flex items-center justify-center shrink-0 cursor-not-allowed';
+          icon.textContent = 'mic_off';
+          wave.classList.remove('wave-active');
+          title.textContent = 'Arabic offline pack unavailable';
+          sub.textContent = 'Download AR on-device pack to enable';
+        } else {
+          btn.disabled = false;
+          badge.textContent = 'Offline Ready';
+          badge.className = 'px-gutter-sm py-gutter-2xs rounded-full bg-secondary-container border border-primary font-mono text-mono-sm font-medium text-primary';
+          btn.className = 'w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0';
+          icon.textContent = recording ? 'stop' : 'mic';
+          wave.classList.toggle('wave-active', recording);
+          title.textContent = recording ? 'Listening offline (EN)...' : 'Tap mic to test dictation';
+          sub.textContent = recording ? 'Tap stop when finished' : 'On-device EN model loaded';
+        }
+      }
+
+      document.querySelectorAll('.vlang-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          recording = false;
+          if (recognition) { try { recognition.stop(); } catch (_) {} recognition = null; }
+          lang = b.dataset.vlang;
+          sync();
+        });
+      });
+
+      document.getElementById('btn-mic-toggle').addEventListener('click', () => {
+        if (lang !== 'EN') return;
+        if (recording) {
+          recording = false;
+          if (recognition) { try { recognition.stop(); } catch (_) {} recognition = null; }
+          sync();
+          return;
+        }
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          document.getElementById('mic-sub').textContent = 'Browser speech API unavailable — type to test preview';
+          return;
+        }
+        try {
+          const rec = new SR();
+          rec.lang = 'en-US';
+          rec.interimResults = true;
+          rec.onresult = (ev) => {
+            let txt = '';
+            for (let i = 0; i < ev.results.length; i++) txt += ev.results[i][0].transcript;
+            document.getElementById('voice-preview-input').value = txt;
+          };
+          rec.onend = () => { recording = false; sync(); };
+          rec.start();
+          recognition = rec;
+          recording = true;
+          sync();
+        } catch (_) {}
+      });
+
+      document.getElementById('btn-voice-clear').addEventListener('click', () => {
+        document.getElementById('voice-preview-input').value = '';
+      });
+
+      sync();
+    })();
+  </script>
+
+
+</body></html>
