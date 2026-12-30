@@ -2,6 +2,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>DevKeys — Interactive Android Keyboard Studio</title>
+  <script>
+    // Capture startup failures before the large Stitch keyboard script executes.
+    (function () {
+      function report(message) {
+        try {
+          if (window.DevKeysImeBridge && window.DevKeysImeBridge.reportError) {
+            window.DevKeysImeBridge.reportError(String(message).slice(0, 500));
+          }
+        } catch (_) {}
+      }
+      window.addEventListener('error', function (event) {
+        report('Startup error: ' + (event.message || 'unknown') + ' at ' + (event.filename || '') + ':' + (event.lineno || 0));
+      });
+      window.addEventListener('unhandledrejection', function (event) {
+        report('Startup promise: ' + String(event.reason));
+      });
+    })();
+  </script>
+
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
